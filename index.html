@@ -372,8 +372,9 @@ body{
   <!-- QUIZ -->
   <div id="section-quiz" class="section">
     <div class="quiz-type-tabs">
-      <button class="quiz-type-tab active" onclick="setQuizType('vocab',this)">📚 Vocabulário</button>
+      <button class="quiz-type-tab active" onclick="setQuizType('vocab',this)">📚 EN→PT</button>
       <button class="quiz-type-tab" onclick="setQuizType('mixed',this)">🔀 Misturado</button>
+      <button class="quiz-type-tab" onclick="setQuizType('reverse',this)">🔁 PT→EN</button>
     </div>
     <div class="quiz-score-bar" id="quizScoreBar"></div>
     <div class="mastered-banner" id="masteredBanner"></div>
@@ -449,6 +450,8 @@ const DAILY_PHRASES=[
   {en:'The race track is 5 km long.',pt:'A pista de corrida tem 5 km.',tip:'📖 Subject + is + measurement → dimensão'},
   {en:'I need to fill in this form.',pt:'Preciso preencher este formulário.',tip:'📖 I + need + to + phrasal verb → burocracia'},
   {en:'She passed the exam with flying colors.',pt:'Ela passou no exame com louvor.',tip:'📖 Expressão idiomática para aprovação com excelência'},
+  {en:'My flight departs from gate seven at noon.',pt:'Meu voo parte do portão sete ao meio-dia.',tip:'📖 Subject + verb + from + place + at + time → informação de voo'},
+  {en:'I need to check in my luggage before boarding.',pt:'Preciso despachar minha bagagem antes de embarcar.',tip:'📖 I + need + to + phrasal verb + before + verb-ing → sequência de ações'},
 ];
 
 const PRONOUNS_DATA=[
@@ -556,34 +559,84 @@ const VOCAB_PACKS=[
     {en:'public transport',pt:'transporte público',pron:'pâb-lik tráns-port',ex:'"Use public transport."'},
     {en:'appointment',pt:'consulta / compromisso',pron:'a-póint-ment',ex:'"Doctor\'s appointment."'},
   ]},
+  {id:'travel',name:'Viagem',emoji:'✈️',words:[
+    {en:'passport',pt:'passaporte',pron:'pás-port',ex:'"Show your passport."'},
+    {en:'flight',pt:'voo',pron:'flait',ex:'"My flight is at 10."'},
+    {en:'boarding pass',pt:'cartão de embarque',pron:'bór-ding pas',ex:'"Here is my boarding pass."'},
+    {en:'luggage',pt:'bagagem / mala',pron:'lâ-ghidj',ex:'"My luggage is heavy."'},
+    {en:'customs',pt:'alfândega',pron:'kâs-tomz',ex:'"Go through customs."'},
+    {en:'departure',pt:'partida / embarque',pron:'di-pár-tcher',ex:'"Departure at gate 5."'},
+    {en:'arrival',pt:'chegada',pron:'a-rái-val',ex:'"Arrival on time."'},
+    {en:'gate',pt:'portão (embarque)',pron:'geit',ex:'"Go to gate 12."'},
+    {en:'connection',pt:'conexão / baldeação',pron:'co-nék-chon',ex:'"I have a connection."'},
+    {en:'delay',pt:'atraso',pron:'di-léi',ex:'"There is a delay."'},
+    {en:'check-in',pt:'check-in / despacho',pron:'tchek-in',ex:'"Online check-in done."'},
+    {en:'hostel',pt:'hostel / albergue',pron:'hós-tel',ex:'"Cheap hostel nearby."'},
+  ]},
 ];
 
 const ALL_EXERCISES=[
+  // ── NÍVEL 1 — Frases curtas e diretas ──
   {sentence:['The','race','_____','now','.'],blank:'starts',wrong:['started','starting','start'],pt:'A corrida começa agora.',speak:'The race starts now',listen:false},
-  {sentence:['I','need','to','_____','more','.'],blank:'study',wrong:['studying','studied','studies'],pt:'Preciso estudar mais.',speak:'I need to study more',listen:true},
-  {sentence:['He','is','the','_____','driver','.'],blank:'best',wrong:['better','good','fast'],pt:'Ele é o melhor piloto.',speak:'He is the best driver',listen:false},
-  {sentence:['_____','is','the','university','?'],blank:'Where',wrong:['What','How','Who'],pt:'Onde fica a universidade?',speak:'Where is the university',listen:true},
-  {sentence:['I','want','to','_____','in','Europe','.'],blank:'live',wrong:['living','lived','lives'],pt:'Quero morar na Europa.',speak:'I want to live in Europe',listen:false},
-  {sentence:['The','engine','is','very','_____','.'],blank:'powerful',wrong:['power','quickly','speed'],pt:'O motor é muito potente.',speak:'The engine is very powerful',listen:true},
-  {sentence:['I','need','a','_____','to','travel','.'],blank:'visa',wrong:['ticket','card','permit'],pt:'Preciso de um visto para viajar.',speak:'I need a visa to travel',listen:false},
-  {sentence:['Can','I','_____','English','?'],blank:'speak',wrong:['spoke','speaking','says'],pt:'Posso falar inglês?',speak:'Can I speak English',listen:true},
-  {sentence:['I','don\'t','_____','.'],blank:'understand',wrong:['understanding','understood','knows'],pt:'Não entendo.',speak:'I don\'t understand',listen:false},
-  {sentence:['He','_____','trucks','across','Europe','.'],blank:'drives',wrong:['drive','drove','driving'],pt:'Ele dirige caminhões pela Europa.',speak:'He drives trucks across Europe',listen:true},
-  {sentence:['The','pit','stop','was','very','_____','.'],blank:'fast',wrong:['faster','slow','quick'],pt:'O pit stop foi muito rápido.',speak:'The pit stop was very fast',listen:false},
   {sentence:['I','_____','from','Brazil','.'],blank:'am',wrong:['is','are','be'],pt:'Sou do Brasil.',speak:'I am from Brazil',listen:true},
-  {sentence:['She','got','a','_____','.'],blank:'scholarship',wrong:['degree','grade','exam'],pt:'Ela ganhou uma bolsa de estudos.',speak:'She got a scholarship',listen:false},
-  {sentence:['_____','is','the','airport','?'],blank:'Where',wrong:['What','How','Who'],pt:'Onde fica o aeroporto?',speak:'Where is the airport',listen:true},
-  {sentence:['I','need','to','_____','the','exam','.'],blank:'pass',wrong:['passed','passing','study'],pt:'Preciso passar no exame.',speak:'I need to pass the exam',listen:false},
-  {sentence:['The','truck','is','on','the','_____','.'],blank:'highway',wrong:['road','route','street'],pt:'O caminhão está na rodovia.',speak:'The truck is on the highway',listen:true},
-  {sentence:['He','is','_____','hard','every','day','.'],blank:'working',wrong:['work','worked','works'],pt:'Ele está trabalhando duro todo dia.',speak:'He is working hard every day',listen:false},
-  {sentence:['I','am','_____','English','now','.'],blank:'learning',wrong:['learn','learned','study'],pt:'Estou aprendendo inglês agora.',speak:'I am learning English now',listen:true},
-  {sentence:['The','_____','is','very','loud','.'],blank:'exhaust',wrong:['engine','gear','brake'],pt:'O escapamento é muito barulhento.',speak:'The exhaust is very loud',listen:false},
-  {sentence:['What','time','does','the','class','_____','?'],blank:'start',wrong:['starts','started','begin'],pt:'Que horas começa a aula?',speak:'What time does the class start',listen:true},
-  {sentence:['I','need','to','open','a','bank','_____','.'],blank:'account',wrong:['visa','permit','contract'],pt:'Preciso abrir uma conta bancária.',speak:'I need to open a bank account',listen:false},
+  {sentence:['He','is','the','_____','driver','.'],blank:'best',wrong:['better','good','fast'],pt:'Ele é o melhor piloto.',speak:'He is the best driver',listen:false},
+  {sentence:['I','don\'t','_____','.'],blank:'understand',wrong:['understanding','understood','knows'],pt:'Não entendo.',speak:'I do not understand',listen:true},
+  {sentence:['The','engine','is','very','_____','.'],blank:'powerful',wrong:['power','slowly','cheap'],pt:'O motor é muito potente.',speak:'The engine is very powerful',listen:false},
+  {sentence:['_____','is','the','university','?'],blank:'Where',wrong:['What','How','Who'],pt:'Onde fica a universidade?',speak:'Where is the university',listen:true},
+  {sentence:['I','need','a','_____','to','travel','.'],blank:'visa',wrong:['ticket','bag','permit'],pt:'Preciso de um visto para viajar.',speak:'I need a visa to travel',listen:false},
   {sentence:['He','won','the','_____','!'],blank:'championship',wrong:['race','podium','lap'],pt:'Ele venceu o campeonato!',speak:'He won the championship',listen:true},
   {sentence:['Thank','you','very','_____','!'],blank:'much',wrong:['many','lot','more'],pt:'Muito obrigado!',speak:'Thank you very much',listen:false},
-  {sentence:['Don\'t','miss','the','_____','!'],blank:'deadline',wrong:['exam','grade','apply'],pt:'Não perca o prazo!',speak:'Don\'t miss the deadline',listen:true},
-  {sentence:['Nice','to','_____','you','!'],blank:'meet',wrong:['see','know','find'],pt:'Prazer em te conhecer!',speak:'Nice to meet you',listen:false},
+  {sentence:['Nice','to','_____','you','!'],blank:'meet',wrong:['see','know','find'],pt:'Prazer em te conhecer!',speak:'Nice to meet you',listen:true},
+
+  // ── NÍVEL 2 — Frases temáticas com contexto ──
+  {sentence:['He','_____','trucks','across','Europe','.'],blank:'drives',wrong:['drive','drove','driving'],pt:'Ele dirige caminhões pela Europa.',speak:'He drives trucks across Europe',listen:false},
+  {sentence:['I','need','to','_____','the','exam','.'],blank:'pass',wrong:['passed','passing','study'],pt:'Preciso passar no exame.',speak:'I need to pass the exam',listen:true},
+  {sentence:['The','truck','is','on','the','_____','.'],blank:'highway',wrong:['road','route','corner'],pt:'O caminhão está na rodovia.',speak:'The truck is on the highway',listen:false},
+  {sentence:['I','am','_____','English','every','day','.'],blank:'learning',wrong:['learn','learned','study'],pt:'Estou aprendendo inglês todo dia.',speak:'I am learning English every day',listen:true},
+  {sentence:['Don\'t','miss','the','_____','!'],blank:'deadline',wrong:['exam','grade','apply'],pt:'Não perca o prazo!',speak:'Don\'t miss the deadline',listen:false},
+  {sentence:['I','want','to','_____','in','Europe','.'],blank:'live',wrong:['living','lived','study'],pt:'Quero morar na Europa.',speak:'I want to live in Europe',listen:true},
+  {sentence:['She','got','a','_____','to','study','abroad','.'],blank:'scholarship',wrong:['degree','grade','visa'],pt:'Ela ganhou bolsa para estudar no exterior.',speak:'She got a scholarship to study abroad',listen:false},
+  {sentence:['The','safety','car','is','on','the','_____','.'],blank:'track',wrong:['road','pit','lap'],pt:'O carro de segurança está na pista.',speak:'The safety car is on the track',listen:true},
+  {sentence:['Can','I','_____','a','bank','account','here','?'],blank:'open',wrong:['have','make','start'],pt:'Posso abrir uma conta bancária aqui?',speak:'Can I open a bank account here',listen:false},
+  {sentence:['What','time','does','the','class','_____','?'],blank:'start',wrong:['starts','finish','end'],pt:'Que horas começa a aula?',speak:'What time does the class start',listen:true},
+
+  // ── NÍVEL 3 — Frases mais longas e complexas ──
+  {sentence:['I','need','to','_____','in','this','form','to','apply','.'],blank:'fill',wrong:['write','send','sign'],pt:'Preciso preencher este formulário para me inscrever.',speak:'I need to fill in this form to apply',listen:false},
+  {sentence:['He','set','the','_____','lap','of','the','entire','race','.'],blank:'fastest',wrong:['slowest','longest','last'],pt:'Ele marcou a volta mais rápida de toda a corrida.',speak:'He set the fastest lap of the entire race',listen:true},
+  {sentence:['I','am','_____','for','a','work','permit','in','the','Netherlands','.'],blank:'applying',wrong:['asking','looking','waiting'],pt:'Estou me candidatando a uma licença de trabalho na Holanda.',speak:'I am applying for a work permit in the Netherlands',listen:false},
+  {sentence:['The','truck','_____','down','on','the','highway','last','night','.'],blank:'broke',wrong:['stopped','turned','slowed'],pt:'O caminhão quebrou na rodovia ontem à noite.',speak:'The truck broke down on the highway last night',listen:true},
+  {sentence:['I\'d','like','to','_____','for','the','engineering','program','.'],blank:'apply',wrong:['study','register','wait'],pt:'Gostaria de me inscrever no curso de engenharia.',speak:'I would like to apply for the engineering program',listen:false},
+  {sentence:['The','driver','_____','from','pole','position','and','won','the','race','.'],blank:'started',wrong:['raced','drove','pushed'],pt:'O piloto largou da pole position e venceu a corrida.',speak:'The driver started from pole position and won the race',listen:true},
+  {sentence:['I','need','to','_____','my','address','at','the','city','hall','.'],blank:'register',wrong:['show','visit','update'],pt:'Preciso registrar meu endereço na prefeitura.',speak:'I need to register my address at the city hall',listen:false},
+  {sentence:['He','has','been','_____','English','for','three','months','now','.'],blank:'studying',wrong:['learning','speaking','using'],pt:'Ele está estudando inglês há três meses.',speak:'He has been studying English for three months now',listen:true},
+
+  // ── NÍVEL 4 — Gramática e vocabulário avançado ──
+  {sentence:['If','you','_____','every','day',',','you','will','improve','fast','.'],blank:'practice',wrong:['studied','working','try'],pt:'Se você praticar todo dia, vai melhorar rápido.',speak:'If you practice every day you will improve fast',listen:false},
+  {sentence:['The','mechanic','told','me','the','_____','needs','to','be','replaced','.'],blank:'engine',wrong:['fuel','brake','gear'],pt:'O mecânico me disse que o motor precisa ser trocado.',speak:'The mechanic told me the engine needs to be replaced',listen:true},
+  {sentence:['Without','good','_____','on','the','tires',',','the','car','is','dangerous','.'],blank:'grip',wrong:['speed','power','fuel'],pt:'Sem boa aderência nos pneus, o carro é perigoso.',speak:'Without good grip on the tires the car is dangerous',listen:false},
+  {sentence:['I','_____','for','student','housing','near','the','university','.'],blank:'am looking',wrong:['am asking','am waiting','am going'],pt:'Estou procurando moradia estudantil perto da universidade.',speak:'I am looking for student housing near the university',listen:true},
+  {sentence:['The','_____','horsepower','engine','gives','incredible','acceleration','.'],blank:'800',wrong:['heavy','slow','old'],pt:'O motor de 800 cavalos dá uma aceleração incrível.',speak:'The 800 horsepower engine gives incredible acceleration',listen:false},
+  {sentence:['After','the','pit','stop',',','he','_____','the','lead','of','the','race','.'],blank:'regained',wrong:['lost','finished','entered'],pt:'Depois do pit stop, ele retomou a liderança da corrida.',speak:'After the pit stop he regained the lead of the race',listen:true},
+  {sentence:['I','need','to','show','my','_____','at','the','airport','border','.'],blank:'passport',wrong:['visa','ticket','contract'],pt:'Preciso mostrar meu passaporte na fronteira do aeroporto.',speak:'I need to show my passport at the airport border',listen:false},
+  {sentence:['The','_____','between','the','two','drivers','was','the','best','of','the','season','.'],blank:'overtake',wrong:['lap','race','stop'],pt:'A ultrapassagem entre os dois pilotos foi a melhor da temporada.',speak:'The overtake between the two drivers was the best of the season',listen:true},
+  {sentence:['My','English','is','not','perfect',',','but','I','_____','every','day','.'],blank:'improve',wrong:['trying','study','practice'],pt:'Meu inglês não é perfeito, mas melhoro todo dia.',speak:'My English is not perfect but I improve every day',listen:false},
+  {sentence:['To','get','a','_____','at','a','European','university',',','you','need','proof','of','English','.'],blank:'degree',wrong:['visa','grade','job'],pt:'Para conseguir um diploma em uma universidade europeia, você precisa comprovar inglês.',speak:'To get a degree at a European university you need proof of English',listen:true},
+  {sentence:['The','truck','driver','must','follow','the','_____','and','arrive','on','time','.'],blank:'route',wrong:['load','fuel','brake'],pt:'O caminhoneiro deve seguir a rota e chegar no prazo.',speak:'The truck driver must follow the route and arrive on time',listen:false},
+  {sentence:['I','_____','this','university','because','it','has','the','best','engineering','program','.'],blank:'chose',wrong:['visited','liked','found'],pt:'Escolhi esta universidade porque tem o melhor programa de engenharia.',speak:'I chose this university because it has the best engineering program',listen:true},
+  {sentence:['After','five','years','in','Europe',',','I','want','to','_____','my','own','company','.'],blank:'start',wrong:['find','join','build'],pt:'Depois de cinco anos na Europa, quero abrir minha própria empresa.',speak:'After five years in Europe I want to start my own company',listen:false},
+  {sentence:['Every','champion','was','_____','a','beginner','who','never','gave','up','.'],blank:'once',wrong:['never','always','just'],pt:'Todo campeão já foi um iniciante que nunca desistiu.',speak:'Every champion was once a beginner who never gave up',listen:true},
+
+  // ── VIAGEM ──
+  {sentence:['My','_____','is','at','gate','twelve','.'],blank:'flight',wrong:['visa','passport','delay'],pt:'Meu voo é no portão doze.',speak:'My flight is at gate twelve',listen:false},
+  {sentence:['I','forgot','my','_____','at','home','!'],blank:'passport',wrong:['luggage','ticket','visa'],pt:'Esqueci meu passaporte em casa!',speak:'I forgot my passport at home',listen:true},
+  {sentence:['The','flight','has','a','two-hour','_____','.'],blank:'delay',wrong:['connection','gate','arrival'],pt:'O voo tem um atraso de duas horas.',speak:'The flight has a two hour delay',listen:false},
+  {sentence:['Please','go','to','_____','number','seven','.'],blank:'gate',wrong:['flight','departure','check-in'],pt:'Por favor, vá ao portão número sete.',speak:'Please go to gate number seven',listen:true},
+  {sentence:['I','need','to','_____','my','luggage','at','the','counter','.'],blank:'check-in',wrong:['show','find','carry'],pt:'Preciso fazer o check-in da minha bagagem no balcão.',speak:'I need to check in my luggage at the counter',listen:false},
+  {sentence:['Do','you','have','anything','to','declare','at','_____','?'],blank:'customs',wrong:['departure','arrival','gate'],pt:'Você tem algo a declarar na alfândega?',speak:'Do you have anything to declare at customs',listen:true},
+  {sentence:['My','_____','is','very','heavy','—','it\'s','25','kg','.'],blank:'luggage',wrong:['passport','boarding pass','flight'],pt:'Minha bagagem está muito pesada — 25 kg.',speak:'My luggage is very heavy',listen:false},
+  {sentence:['The','_____','time','is','six','in','the','morning','.'],blank:'departure',wrong:['arrival','delay','connection'],pt:'O horário de partida é às seis da manhã.',speak:'The departure time is six in the morning',listen:true},
+  {sentence:['I','have','a','one-hour','_____','in','Amsterdam','.'],blank:'connection',wrong:['delay','flight','arrival'],pt:'Tenho uma conexão de uma hora em Amsterdam.',speak:'I have a one hour connection in Amsterdam',listen:false},
+  {sentence:['Without','a','_____','you','cannot','board','the','plane','.'],blank:'boarding pass',wrong:['passport','visa','luggage'],pt:'Sem cartão de embarque você não embarca no avião.',speak:'Without a boarding pass you cannot board the plane',listen:true},
 ];
 
 const PRON_R_WORDS=[
@@ -669,7 +722,7 @@ const CHALLENGE_DAYS=[
 const BADGES_DEF=[
   {id:'first_word',  emoji:'🌱',name:'Primeira Palavra', desc:'Dominou 1 palavra',         check:s=>Object.keys(s.mastered).length>=1},
   {id:'ten_words',   emoji:'⭐',name:'10 Palavras',       desc:'Dominou 10 palavras',       check:s=>Object.keys(s.mastered).length>=10},
-  {id:'all_words',   emoji:'📚',name:'Vocab Completo',   desc:'Dominou todas as palavras', check:s=>Object.keys(s.mastered).length>=60},
+  {id:'all_words',   emoji:'📚',name:'Vocab Completo',   desc:'Dominou todas as palavras', check:s=>Object.keys(s.mastered).length>=72},
   {id:'first_quiz',  emoji:'🃏',name:'Primeiro Quiz',    desc:'Completou 1 quiz',          check:s=>s.quizCorrect>=1},
   {id:'quiz_50',     emoji:'🎯',name:'50 Acertos',       desc:'50 respostas certas',       check:s=>s.quizCorrect>=50},
   {id:'quiz_100',    emoji:'🔥',name:'100 Acertos',      desc:'100 respostas certas!',     check:s=>s.quizCorrect>=100},
@@ -687,6 +740,7 @@ const BADGES_DEF=[
   {id:'days_30',     emoji:'🏎️',name:'30 Dias',         desc:'30 dias — velocidade total!',check:s=>Object.keys(s.weekDays||{}).length>=30},
   {id:'f1_pack',     emoji:'🏎️',name:'Piloto',           desc:'Dominou F1 completo',       check:s=>VOCAB_PACKS.find(p=>p.id==='f1').words.every(w=>s.mastered[w.en])},
   {id:'enem_pack',   emoji:'📝',name:'ENEM Ready',       desc:'Dominou vocab ENEM',        check:s=>VOCAB_PACKS.find(p=>p.id==='enem').words.every(w=>s.mastered[w.en])},
+  {id:'travel_pack', emoji:'✈️',name:'Viajante',         desc:'Dominou vocab de viagem',   check:s=>VOCAB_PACKS.find(p=>p.id==='travel').words.every(w=>s.mastered[w.en])},
 ];
 
 // ══ STATE ══════════════════════════════════════════════
@@ -967,9 +1021,14 @@ function buildQuizPool(){
   const all=getAllWords();
   const unmastered=all.filter(w=>!state.mastered[w.en]);
   const base=unmastered.length>=6?unmastered:all;
+  if(quizType==='reverse'){
+    // PT → EN: show Portuguese, answer in English
+    return shuffle(base).slice(0,10).map(w=>({...w,isReverse:true}));
+  }
   if(quizType==='mixed'){
     const pronounItems=PRONOUNS_DATA.map(p=>({en:p.en,pt:p.pt,isPronoun:true}));
-    return shuffle([...base,...pronounItems]).slice(0,10);
+    const reverseItems=shuffle(base).slice(0,4).map(w=>({...w,isReverse:true}));
+    return shuffle([...shuffle(base).slice(0,4),...pronounItems.slice(0,2),...reverseItems]).slice(0,10);
   }
   return shuffle(base).slice(0,10);
 }
@@ -992,28 +1051,55 @@ function loadQuizQuestion(){
     save('ah_quizCorrect',state.quizCorrect);save('ah_quizToday',state.quizToday);
     updateStats();renderDailyGoals();checkBadges();
     if(state.quizToday===3)showToast('🎯 Meta de quiz batida! 🏁');
+    const modeLabel=quizType==='reverse'?'PT→EN 🔁':quizType==='mixed'?'Misturado 🔀':'EN→PT 📚';
     document.getElementById('quizCard').innerHTML=`
       <div style="text-align:center;padding:20px 0;">
         <div style="font-size:3.5rem;margin-bottom:12px;">${correct>=8?'🏆':correct>=5?'⭐':'💪'}</div>
         <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:900;font-style:italic;color:var(--white);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">${correct}/10 acertos!</div>
-        <div style="font-size:0.86rem;color:var(--white-soft);line-height:1.5;">${correct>=8?'Incrível! Você está arrasando! 🏁':correct>=5?'Bom trabalho! Continue assim! 👊':'Não desiste! Prática vence corridas! 💪'}</div>
-        <div style="margin-top:10px;font-size:0.8rem;color:var(--red);font-weight:800;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;">Quiz ${state.quizToday}/3 de hoje ✓</div>
+        <div style="font-size:0.86rem;color:var(--white-soft);line-height:1.5;margin-bottom:8px;">${correct>=8?'Incrível! Você está arrasando! 🏁':correct>=5?'Bom trabalho! Continue assim! 👊':'Não desiste! Prática vence corridas! 💪'}</div>
+        <div style="font-size:0.76rem;color:var(--white-muted);margin-bottom:4px;">Modo: ${modeLabel}</div>
+        <div style="font-size:0.8rem;color:var(--red);font-weight:800;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;">Quiz ${state.quizToday}/3 de hoje ✓</div>
         <button onclick="startQuiz()" style="margin-top:16px;padding:12px 28px;background:var(--red);color:white;border:none;border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer;">🔄 Novo Quiz</button>
       </div>`;
     return;
   }
   const q=quizPool[quizIndex];
-  const allPts=q.isPronoun?PRONOUNS_DATA.map(p=>p.pt).filter(p=>p!==q.pt):getAllWords().map(w=>w.pt).filter(p=>p!==q.pt);
-  const options=shuffle([q.pt,...shuffle(allPts).slice(0,3)]);
+  const isRev=!!q.isReverse;
+
+  // Build options
+  let questionText, subText, correctAnswer, allAnswers;
+  if(isRev){
+    // Show PT, answer EN
+    questionText=q.pt;
+    subText='Como se diz em inglês?';
+    correctAnswer=q.en;
+    allAnswers=getAllWords().map(w=>w.en).filter(e=>e!==q.en);
+  } else if(q.isPronoun){
+    questionText=q.en;
+    subText='Qual o significado?';
+    correctAnswer=q.pt;
+    allAnswers=PRONOUNS_DATA.map(p=>p.pt).filter(p=>p!==q.pt);
+  } else {
+    questionText=q.en;
+    subText='O que significa em português?';
+    correctAnswer=q.pt;
+    allAnswers=getAllWords().map(w=>w.pt).filter(p=>p!==q.pt);
+  }
+  const options=shuffle([correctAnswer,...shuffle(allAnswers).slice(0,3)]);
+
   document.getElementById('quizScoreBar').querySelectorAll('.score-dot')[quizIndex]?.classList.add('current');
+  const modeTag=isRev?'<span style="font-size:0.6rem;background:rgba(138,96,224,0.2);color:#9070e0;padding:2px 8px;border-radius:3px;font-weight:800;font-family:\'Barlow Condensed\',sans-serif;text-transform:uppercase;letter-spacing:0.5px;display:inline-block;margin-bottom:8px;">🔁 PT → EN</span><br>':q.isPronoun?'<span style="font-size:0.6rem;background:rgba(232,0,29,0.15);color:var(--red);padding:2px 8px;border-radius:3px;font-weight:800;font-family:\'Barlow Condensed\',sans-serif;text-transform:uppercase;letter-spacing:0.5px;display:inline-block;margin-bottom:8px;">🧩 Pronome</span><br>':'';
   document.getElementById('quizCard').innerHTML=`
-    <div class="quiz-word-row">
-      <div class="quiz-question">${q.en}</div>
-      <button class="quiz-speak-btn" onclick="speakText('${q.en.replace(/'/g,"\\'")}',this)">🔊</button>
+    <div class="quiz-word-row" style="flex-direction:column;gap:6px;">
+      ${modeTag}
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="quiz-question" style="${isRev?'font-size:1.2rem;color:var(--white-soft);font-style:normal;':''}"> ${questionText}</div>
+        ${!isRev?`<button class="quiz-speak-btn" onclick="speakText('${q.en.replace(/'/g,"\\'")}',this)">🔊</button>`:''}
+      </div>
     </div>
-    <div class="quiz-sub">${q.isPronoun?'Qual o significado?':'O que significa em português?'}</div>
+    <div class="quiz-sub">${subText}</div>
     <div class="quiz-options">
-      ${options.map(o=>`<button class="quiz-opt" onclick="answerQuiz(this,'${o.replace(/'/g,"\\'")}','${q.pt.replace(/'/g,"\\'")}')"> ${o}</button>`).join('')}
+      ${options.map(o=>`<button class="quiz-opt" onclick="answerQuiz(this,'${o.replace(/'/g,"\\'")}','${correctAnswer.replace(/'/g,"\\'")}')"> ${o}</button>`).join('')}
     </div>
     <div class="quiz-result" id="quizResult"></div>
     <button class="quiz-next-btn" id="quizNextBtn" onclick="nextQuiz()">Próxima ➜</button>`;
@@ -1031,7 +1117,11 @@ function answerQuiz(btn,selected,correct){
   res.textContent=ok?'✅ CORRETO! MUITO BOM!':`❌ A resposta certa é: ${correct}`;
   res.style.color=ok?'var(--green)':'var(--red)';res.classList.add('show');
   quizIndex++;
-  if(ok)speakText(correct.split('/')[0].trim(),null);
+  // Speak the English word on correct answer
+  if(ok){
+    const enWord=quizType==='reverse'?correct:quizPool[quizIndex-1]?.en;
+    if(enWord)speakText(enWord.split('/')[0].trim(),null);
+  }
   document.getElementById('quizNextBtn').classList.add('show');
 }
 function nextQuiz(){loadQuizQuestion();}
