@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Inglês do Artur 🏎️</title>
+<title>Inglês do Arthur 🏎️</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Inglês 🏎️">
@@ -14,38 +14,37 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0e0e0e;--bg2:#161616;--card:#1c1c1c;--card2:#222;
-  --red:#e8001d;--red-dark:#b0001a;--red-glow:rgba(232,0,29,0.3);
-  --yellow:#f5c400;--yellow-dark:#c09a00;
-  --silver:#c8c8c8;--silver-dark:#888;
-  --white:#f0f0f0;--white-soft:#b0b0b0;--white-muted:#666;
+  --bg:#0e0e0e;--bg2:#161616;--card:#1e1e1e;--card2:#242424;
+  --red:#e8001d;--red-dark:#b0001a;
+  --yellow:#f5c400;--yellow-dark:#c09a00;--yellow-light:rgba(245,196,0,0.15);
+  --blue:#3a8fd8;--blue-light:rgba(58,143,216,0.15);
+  --teal:#22b8a0;--teal-light:rgba(34,184,160,0.15);
+  --purple:#8a60e0;--purple-light:rgba(138,96,224,0.15);
+  --white:#f0f0f0;--white-soft:#a0a0a0;--white-muted:#555;
   --green:#22c55e;--green-dark:#16a34a;--green-light:rgba(34,197,94,0.15);
-  --border:#2a2a2a;--border-bright:#3a3a3a;
+  --border:#2a2a2a;--border-bright:#3c3c3c;
   --shadow:0 4px 24px rgba(0,0,0,0.5);
-  --shadow-red:0 4px 20px rgba(232,0,29,0.25);
-  --radius:16px;--radius-sm:9px;
+  --shadow-red:0 4px 20px rgba(232,0,29,0.2);
+  --radius:16px;--radius-sm:10px;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 body{
   font-family:'Barlow',sans-serif;
-  background:var(--bg);color:var(--white);
-  min-height:100vh;
+  background:var(--bg);color:var(--white);min-height:100vh;
   background-image:
-    repeating-linear-gradient(90deg,transparent,transparent 59px,rgba(255,255,255,0.015) 59px,rgba(255,255,255,0.015) 60px),
-    repeating-linear-gradient(0deg,transparent,transparent 59px,rgba(255,255,255,0.015) 59px,rgba(255,255,255,0.015) 60px);
+    repeating-linear-gradient(90deg,transparent,transparent 59px,rgba(255,255,255,0.012) 59px,rgba(255,255,255,0.012) 60px),
+    repeating-linear-gradient(0deg,transparent,transparent 59px,rgba(255,255,255,0.012) 59px,rgba(255,255,255,0.012) 60px);
 }
 
-/* CHECKERED FLAG HEADER ACCENT */
-.header-flag{height:5px;background:repeating-linear-gradient(90deg,#fff 0px,#fff 10px,#000 10px,#000 20px);}
+/* CHECKERED TOP */
+.header-flag{height:5px;background:repeating-linear-gradient(90deg,#fff 0,#fff 10px,#000 10px,#000 20px);}
 
 /* HEADER */
 .header{
   background:linear-gradient(180deg,#1a0005 0%,var(--bg2) 100%);
-  border-bottom:2px solid var(--red);
-  padding:14px 20px;
+  border-bottom:2px solid var(--red);padding:14px 20px;
   display:flex;align-items:center;justify-content:space-between;
-  position:sticky;top:0;z-index:100;
-  box-shadow:0 2px 20px rgba(232,0,29,0.3);
+  position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(232,0,29,0.25);
 }
 .header-left h1{
   font-family:'Barlow Condensed',sans-serif;
@@ -53,32 +52,24 @@ body{
   color:var(--white);letter-spacing:1px;text-transform:uppercase;
 }
 .header-left h1 span{color:var(--red);}
-.header-left .subtitle{font-size:0.72rem;color:var(--white-muted);font-weight:600;letter-spacing:0.5px;text-transform:uppercase;}
+.header-left .sub{font-size:0.7rem;color:var(--white-muted);font-weight:600;letter-spacing:0.5px;text-transform:uppercase;}
 .streak-badge{
   background:linear-gradient(135deg,#2a1500,#3a2000);
-  border:1.5px solid var(--yellow);
-  border-radius:50px;padding:6px 14px;
-  font-size:0.85rem;font-weight:800;
-  color:var(--yellow);
+  border:1.5px solid var(--yellow);border-radius:50px;padding:6px 14px;
+  font-size:0.85rem;font-weight:800;color:var(--yellow);
   display:flex;align-items:center;gap:5px;
   font-family:'Barlow Condensed',sans-serif;letter-spacing:0.5px;
 }
 
 /* NAV */
-.nav{
-  display:flex;
-  background:var(--bg2);
-  border-bottom:1.5px solid var(--border);
-  overflow-x:auto;scrollbar-width:none;
-}
+.nav{display:flex;background:var(--bg2);border-bottom:1.5px solid var(--border);overflow-x:auto;scrollbar-width:none;}
 .nav::-webkit-scrollbar{display:none;}
 .nav-btn{
   flex:0 0 auto;padding:12px 16px;border:none;background:transparent;
-  color:var(--white-muted);
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:0.82rem;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;
+  color:var(--white-muted);font-family:'Barlow Condensed',sans-serif;
+  font-size:0.8rem;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;
   cursor:pointer;border-bottom:3px solid transparent;transition:all 0.2s;white-space:nowrap;
-  display:flex;align-items:center;gap:5px;
+  display:flex;align-items:center;gap:4px;
 }
 .nav-btn.active{color:var(--red);border-bottom-color:var(--red);}
 .nav-btn:hover:not(.active){color:var(--white);background:rgba(255,255,255,0.04);}
@@ -90,94 +81,41 @@ body{
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 
 /* CARDS */
-.card{
-  background:var(--card);border-radius:var(--radius);
-  padding:20px;margin-bottom:14px;
-  box-shadow:var(--shadow);border:1.5px solid var(--border);
-}
-.card-title{
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:0.72rem;font-weight:800;text-transform:uppercase;
-  letter-spacing:1.5px;color:var(--white-muted);margin-bottom:14px;
-}
-.card-title span{color:var(--red);}
+.card{background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:14px;box-shadow:var(--shadow);border:1.5px solid var(--border);}
+.card-title{font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--white-muted);margin-bottom:14px;}
+.card-title .hl{color:var(--red);}
 
 /* HOME HERO */
 .hero-card{
-  background:linear-gradient(135deg,#1a0005 0%,#0e0e0e 60%,#001a05 100%);
-  border:1.5px solid var(--red);
-  border-radius:var(--radius);padding:26px 20px;margin-bottom:14px;
-  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#1a0005 0%,#0e0e0e 60%,#001510 100%);
+  border:1.5px solid var(--red);border-radius:var(--radius);
+  padding:26px 20px;margin-bottom:14px;position:relative;overflow:hidden;
 }
-.hero-card::before{
-  content:'🏎️';position:absolute;right:-5px;top:50%;
-  transform:translateY(-50%);font-size:5rem;opacity:0.12;
-}
-.hero-card::after{
-  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,var(--red),var(--yellow),var(--red));
-}
-.hero-card h2{
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:1.6rem;font-weight:900;font-style:italic;
-  color:var(--white);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;
-}
+.hero-card::before{content:'🏎️';position:absolute;right:-4px;top:50%;transform:translateY(-50%);font-size:5rem;opacity:0.1;}
+.hero-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--yellow),var(--red));}
+.hero-card h2{font-family:'Barlow Condensed',sans-serif;font-size:1.65rem;font-weight:900;font-style:italic;color:var(--white);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
 .hero-card h2 em{color:var(--red);font-style:normal;}
-.hero-card p{font-size:0.88rem;color:var(--white-soft);line-height:1.5;}
+.hero-card p{font-size:0.86rem;color:var(--white-soft);line-height:1.5;}
 
 /* FRASE DO DIA */
-.frase-card{
-  background:var(--card2);border:1.5px solid #333;
-  border-left:4px solid var(--red);
-  border-radius:var(--radius);padding:18px 20px;margin-bottom:14px;
-}
-.frase-label{
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:0.65rem;font-weight:800;text-transform:uppercase;
-  letter-spacing:2px;color:var(--red);margin-bottom:8px;
-}
-.frase-en{
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:1.3rem;font-weight:700;font-style:italic;
-  color:var(--white);margin-bottom:5px;
-}
-.frase-pt{font-size:0.88rem;color:var(--white-soft);font-weight:500;}
-.frase-structure{
-  font-size:0.72rem;background:rgba(255,255,255,0.04);
-  border-radius:6px;padding:5px 10px;margin-top:8px;
-  color:var(--white-muted);border:1px solid var(--border);
-}
-.frase-speak-btn{
-  margin-top:10px;padding:8px 18px;
-  background:var(--red);color:white;border:none;
-  border-radius:4px;
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:0.82rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;
-  cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:5px;
-}
-.frase-speak-btn:hover{background:var(--red-dark);transform:translateY(-1px);}
-.frase-speak-btn.speaking{background:#900;animation:pulse 0.8s infinite;}
+.frase-card{background:var(--card2);border:1.5px solid var(--border);border-left:4px solid var(--red);border-radius:var(--radius);padding:18px 20px;margin-bottom:14px;}
+.frase-label{font-family:'Barlow Condensed',sans-serif;font-size:0.62rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:var(--red);margin-bottom:8px;}
+.frase-en{font-family:'Barlow Condensed',sans-serif;font-size:1.28rem;font-weight:700;font-style:italic;color:var(--white);margin-bottom:5px;}
+.frase-pt{font-size:0.86rem;color:var(--white-soft);font-weight:500;}
+.frase-structure{font-size:0.7rem;background:rgba(255,255,255,0.04);border-radius:6px;padding:5px 10px;margin-top:8px;color:var(--white-muted);border:1px solid var(--border);}
+.frase-speak-btn{margin-top:10px;padding:8px 18px;background:var(--red);color:white;border:none;border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-size:0.8rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:5px;}
+.frase-speak-btn:hover{background:var(--red-dark);}
+.frase-speak-btn.speaking{background:#800;animation:pulse 0.8s infinite;}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 
 /* STATS */
 .progress-row{display:flex;gap:10px;margin-bottom:14px;}
-.stat-box{
-  flex:1;background:var(--card);border-radius:var(--radius-sm);
-  padding:14px 10px;text-align:center;
-  border:1.5px solid var(--border);
-  position:relative;overflow:hidden;
-}
-.stat-box::after{
-  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
-  background:var(--red);
-}
-.stat-num{
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:1.8rem;font-weight:900;color:var(--red);
-}
-.stat-label{font-size:0.63rem;color:var(--white-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-top:2px;}
+.stat-box{flex:1;background:var(--card);border-radius:var(--radius-sm);padding:14px 10px;text-align:center;border:1.5px solid var(--border);position:relative;overflow:hidden;}
+.stat-box::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--red);}
+.stat-num{font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:900;color:var(--red);}
+.stat-label{font-size:0.62rem;color:var(--white-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-top:2px;}
 
-/* WEEKLY TRACKER */
+/* WEEK TRACKER */
 .week-tracker{display:flex;gap:6px;justify-content:center;margin-bottom:4px;}
 .week-day{flex:1;text-align:center;}
 .week-day-name{font-size:0.6rem;color:var(--white-muted);font-weight:700;text-transform:uppercase;margin-bottom:4px;font-family:'Barlow Condensed',sans-serif;}
@@ -186,146 +124,102 @@ body{
 .week-day-dot.today{border-color:var(--red);border-width:2px;}
 .week-day-dot.done.today{background:var(--red);border-color:var(--red-dark);}
 
-/* GOALS */
-.goal-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--border);margin-bottom:8px;background:rgba(255,255,255,0.02);transition:all 0.2s;}
-.goal-item.done{background:var(--green-light);border-color:var(--green-dark);}
-.goal-icon{font-size:1.1rem;flex-shrink:0;}
-.goal-text{flex:1;font-size:0.85rem;font-weight:600;color:var(--white-soft);}
-.goal-item.done .goal-text{color:var(--green);}
-.goal-check{font-size:1rem;flex-shrink:0;}
-.goal-bar-wrap{background:var(--border);border-radius:50px;height:6px;overflow:hidden;margin-top:6px;}
-.goal-bar{background:linear-gradient(90deg,var(--red),var(--yellow));height:100%;border-radius:50px;transition:width 0.5s ease;}
+/* GOAL DAYS */
+.goal-days-wrap{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px;}
+.goal-day-dot{width:28px;height:28px;border-radius:3px;border:1.5px solid var(--border);background:var(--bg);font-size:0.58rem;color:var(--white-muted);font-weight:800;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;}
+.goal-day-dot.done{background:var(--red);border-color:var(--red-dark);color:white;}
 
 /* BADGES */
 .badges-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
-.badge-item{text-align:center;padding:10px 6px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--bg);transition:all 0.2s;}
-.badge-item.unlocked{border-color:#444;background:var(--card2);}
+.badge-card{text-align:center;padding:10px 6px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--bg);transition:all 0.2s;}
+.badge-card.unlocked{border-color:#3a3a3a;background:var(--card2);}
+.badge-card:not(.unlocked){filter:grayscale(1);opacity:0.25;}
 .badge-emoji{font-size:1.4rem;margin-bottom:3px;}
 .badge-name{font-size:0.58rem;color:var(--white-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.3px;line-height:1.2;}
-.badge-item.unlocked .badge-name{color:var(--yellow);}
-.badge-item:not(.unlocked){filter:grayscale(1);opacity:0.3;}
+.badge-card.unlocked .badge-name{color:var(--yellow);}
+.badge-desc{font-size:0.55rem;color:var(--white-muted);margin-top:2px;line-height:1.2;}
 
 /* VOCAB */
 .pack-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
-.pack-btn{
-  background:var(--card);border:1.5px solid var(--border);
-  border-radius:var(--radius-sm);padding:16px 12px;
-  text-align:center;cursor:pointer;transition:all 0.2s;
-  font-family:'Barlow',sans-serif;position:relative;
-}
-.pack-btn:hover,.pack-btn.active{
-  border-color:var(--red);background:rgba(232,0,29,0.08);
-  transform:translateY(-2px);box-shadow:var(--shadow-red);
-}
+.pack-btn{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:16px 12px;text-align:center;cursor:pointer;transition:all 0.2s;font-family:'Barlow',sans-serif;position:relative;}
+.pack-btn:hover,.pack-btn.active{border-color:var(--red);background:rgba(232,0,29,0.07);transform:translateY(-2px);box-shadow:var(--shadow-red);}
 .pack-emoji{font-size:1.8rem;margin-bottom:6px;}
-.pack-name{font-size:0.82rem;font-weight:700;color:var(--white);font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.5px;}
-.pack-count{font-size:0.68rem;color:var(--white-muted);margin-top:2px;}
+.pack-name{font-size:0.8rem;font-weight:700;color:var(--white);font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.5px;}
+.pack-count{font-size:0.67rem;color:var(--white-muted);margin-top:2px;}
 .pack-mastered{position:absolute;top:6px;right:7px;font-size:0.6rem;background:var(--green-light);color:var(--green);padding:2px 6px;border-radius:3px;font-weight:800;border:1px solid var(--green-dark);}
-
-.vocab-card{
-  background:var(--card);border:1.5px solid var(--border);
-  border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:8px;
-  display:flex;align-items:center;gap:10px;transition:all 0.2s;
-}
+.vocab-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:10px;transition:all 0.2s;}
 .vocab-card:hover{border-color:var(--border-bright);transform:translateX(2px);}
 .vocab-card.mastered{border-color:var(--green-dark);background:var(--green-light);}
 .vocab-en{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1rem;color:var(--red);min-width:90px;text-transform:uppercase;letter-spacing:0.5px;}
 .vocab-mid{flex:1;}
 .vocab-pt{font-size:0.85rem;color:var(--white-soft);font-weight:500;}
 .vocab-ex{font-size:0.7rem;color:var(--white-muted);font-style:italic;margin-top:2px;}
-.vocab-pron{font-size:0.65rem;background:rgba(232,0,29,0.15);color:var(--red);padding:2px 7px;border-radius:3px;font-weight:700;white-space:nowrap;border:1px solid rgba(232,0,29,0.3);}
-.speak-btn{
-  width:32px;height:32px;border-radius:4px;border:none;
-  background:rgba(255,255,255,0.06);color:var(--white-soft);
-  cursor:pointer;font-size:0.95rem;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;transition:all 0.2s;
-}
+.vocab-pron{font-size:0.65rem;background:rgba(232,0,29,0.12);color:#ff6060;padding:2px 7px;border-radius:3px;font-weight:700;white-space:nowrap;border:1px solid rgba(232,0,29,0.25);}
+.speak-btn{width:32px;height:32px;border-radius:4px;border:none;background:rgba(255,255,255,0.06);color:var(--white-soft);cursor:pointer;font-size:0.95rem;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
 .speak-btn:hover{background:var(--red);color:white;}
 .speak-btn.speaking{background:var(--red);color:white;animation:pulse 0.6s infinite;}
-.mastered-star{
-  width:28px;height:28px;border-radius:4px;border:none;background:transparent;
-  cursor:pointer;font-size:1.1rem;flex-shrink:0;transition:all 0.2s;opacity:0.2;
-}
+.mastered-star{width:28px;height:28px;border-radius:4px;border:none;background:transparent;cursor:pointer;font-size:1.1rem;flex-shrink:0;transition:all 0.2s;opacity:0.2;}
 .mastered-star.on{opacity:1;}
 .mastered-star:hover{transform:scale(1.2);opacity:1;}
 
+/* PRONOMES TABLE */
+.pronoun-table{width:100%;border-collapse:collapse;margin-bottom:0;}
+.pronoun-table th{background:var(--red);color:white;padding:8px 10px;font-size:0.72rem;font-weight:800;text-align:left;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.5px;}
+.pronoun-table th:first-child{border-radius:6px 0 0 0;}
+.pronoun-table th:last-child{border-radius:0 6px 0 0;}
+.pronoun-table td{padding:9px 10px;font-size:0.83rem;border-bottom:1px solid var(--border);}
+.pronoun-table tr:last-child td{border-bottom:none;}
+.pronoun-table tr:nth-child(even) td{background:rgba(255,255,255,0.02);}
+.pronoun-en{font-family:'Barlow Condensed',sans-serif;font-weight:900;color:var(--red);font-size:1rem;text-transform:uppercase;}
+.pronoun-speak{width:26px;height:26px;border-radius:4px;border:none;background:rgba(232,0,29,0.12);color:var(--red);cursor:pointer;font-size:0.8rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.pronoun-speak:hover{background:var(--red);color:white;}
+.pronoun-speak.speaking{background:var(--red);color:white;animation:pulse 0.6s infinite;}
+
+/* ESTRUTURAS */
+.structure-card{background:var(--card2);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:14px;margin-bottom:10px;}
+.structure-formula{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center;}
+.formula-block{padding:5px 12px;border-radius:6px;font-size:0.76rem;font-weight:800;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.5px;}
+.formula-subject{background:rgba(58,143,216,0.2);color:#6ab0f0;}
+.formula-verb{background:rgba(232,0,29,0.15);color:#ff6060;}
+.formula-complement{background:rgba(245,196,0,0.15);color:var(--yellow);}
+.formula-plus{color:var(--white-muted);font-size:0.9rem;font-weight:900;}
+.structure-examples{display:flex;flex-direction:column;gap:6px;}
+.struct-ex{display:flex;align-items:center;gap:8px;}
+.struct-ex-en{font-weight:700;font-size:0.88rem;color:var(--white);flex:1;}
+.struct-ex-pt{font-size:0.78rem;color:var(--white-soft);}
+
 /* QUIZ */
 .quiz-type-tabs{display:flex;gap:8px;margin-bottom:14px;}
-.quiz-type-tab{
-  flex:1;padding:9px;
-  border:1.5px solid var(--border);border-radius:var(--radius-sm);
-  background:var(--card);
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:0.78rem;font-weight:800;letter-spacing:0.5px;text-transform:uppercase;
-  cursor:pointer;transition:all 0.2s;color:var(--white-muted);text-align:center;
-}
+.quiz-type-tab{flex:1;padding:9px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--card);font-family:'Barlow Condensed',sans-serif;font-size:0.78rem;font-weight:800;letter-spacing:0.5px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;color:var(--white-muted);text-align:center;}
 .quiz-type-tab.active{border-color:var(--red);background:rgba(232,0,29,0.1);color:var(--red);}
 .quiz-score-bar{display:flex;gap:5px;justify-content:center;margin-bottom:14px;flex-wrap:wrap;}
 .score-dot{width:11px;height:11px;border-radius:2px;border:1.5px solid var(--border);background:var(--bg);transition:all 0.3s;}
 .score-dot.correct{background:var(--green);border-color:var(--green-dark);}
 .score-dot.wrong{background:var(--red);border-color:var(--red-dark);}
-.quiz-card{
-  background:var(--card2);border:1.5px solid var(--border);
-  border-radius:var(--radius);padding:26px 20px;text-align:center;margin-bottom:14px;
-}
+.quiz-card{background:var(--card2);border:1.5px solid var(--border);border-radius:var(--radius);padding:26px 20px;text-align:center;margin-bottom:14px;}
 .quiz-word-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px;}
-.quiz-question{
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:1.8rem;font-weight:900;font-style:italic;
-  color:var(--white);text-transform:uppercase;letter-spacing:1px;
-}
-.quiz-speak-btn{
-  width:36px;height:36px;border-radius:4px;border:none;
-  background:rgba(255,255,255,0.06);color:var(--white-soft);
-  cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s;
-}
+.quiz-question{font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:900;font-style:italic;color:var(--white);text-transform:uppercase;letter-spacing:1px;}
+.quiz-speak-btn{width:36px;height:36px;border-radius:4px;border:none;background:rgba(255,255,255,0.06);color:var(--white-soft);cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
 .quiz-speak-btn:hover{background:var(--red);color:white;}
 .quiz-speak-btn.speaking{background:var(--red);animation:pulse 0.6s infinite;}
 .quiz-sub{font-size:0.82rem;color:var(--white-muted);margin-bottom:20px;}
 .quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.quiz-opt{
-  padding:14px 10px;border:1.5px solid var(--border);border-radius:var(--radius-sm);
-  background:var(--card);
-  font-family:'Barlow',sans-serif;font-size:0.88rem;font-weight:600;
-  cursor:pointer;transition:all 0.2s;color:var(--white-soft);
-}
+.quiz-opt{padding:14px 10px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--card);font-family:'Barlow',sans-serif;font-size:0.88rem;font-weight:600;cursor:pointer;transition:all 0.2s;color:var(--white-soft);}
 .quiz-opt:hover{border-color:var(--red);background:rgba(232,0,29,0.08);color:var(--white);}
 .quiz-opt.correct{border-color:var(--green);background:var(--green-light);color:var(--green);}
 .quiz-opt.wrong{border-color:var(--red);background:rgba(232,0,29,0.15);color:#ff6060;}
 .quiz-result{margin-top:14px;font-size:1rem;font-weight:700;display:none;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px;}
 .quiz-result.show{display:block;}
-.quiz-next-btn{
-  margin-top:12px;padding:12px 28px;
-  background:var(--red);color:white;border:none;border-radius:4px;
-  font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:800;
-  letter-spacing:1px;text-transform:uppercase;
-  cursor:pointer;display:none;transition:all 0.2s;
-}
+.quiz-next-btn{margin-top:12px;padding:12px 28px;background:var(--red);color:white;border:none;border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer;display:none;transition:all 0.2s;}
 .quiz-next-btn.show{display:inline-block;}
 .quiz-next-btn:hover{background:var(--red-dark);transform:translateY(-1px);}
-.mastered-banner{
-  background:var(--green-light);border:1px solid var(--green-dark);
-  border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:12px;
-  font-size:0.82rem;color:var(--green);font-weight:700;display:none;
-}
+.mastered-banner{background:var(--green-light);border:1px solid var(--green-dark);border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:12px;font-size:0.8rem;color:var(--green);font-weight:700;display:none;}
 .mastered-banner.show{display:block;}
-.quiz-daily-goal{
-  background:rgba(232,0,29,0.06);border:1.5px solid rgba(232,0,29,0.2);
-  border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:14px;
-}
-.quiz-goal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
-.quiz-goal-label{font-size:0.75rem;font-weight:800;color:var(--red);font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px;}
-.quiz-goal-count{font-size:0.75rem;font-weight:700;color:var(--white-muted);}
-.quiz-goal-bar-wrap{background:var(--border);border-radius:3px;height:6px;overflow:hidden;}
-.quiz-goal-bar{background:linear-gradient(90deg,var(--red),var(--yellow));height:100%;border-radius:3px;transition:width 0.5s ease;}
 
 /* EXERCISES */
-.ex-card{
-  background:var(--card);border:1.5px solid var(--border);
-  border-radius:var(--radius);padding:22px 20px;margin-bottom:14px;
-}
+.ex-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:22px 20px;margin-bottom:14px;}
 .ex-progress{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
-.ex-progress-label{font-size:0.72rem;color:var(--white-muted);font-weight:700;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px;}
+.ex-progress-label{font-size:0.7rem;color:var(--white-muted);font-weight:700;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px;}
 .ex-dots{display:flex;gap:4px;}
 .ex-dot{width:10px;height:10px;border-radius:2px;background:var(--border);}
 .ex-dot.done{background:var(--green);}
@@ -335,153 +229,89 @@ body{
 .ex-blank.filled{border-color:var(--green);color:var(--green);}
 .ex-blank.wrong-fill{border-color:#ff4444;color:#ff4444;}
 .ex-options{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px;}
-.ex-opt{
-  padding:9px 18px;border:1.5px solid var(--border);border-radius:4px;
-  background:var(--card2);
-  font-family:'Barlow Condensed',sans-serif;font-size:0.9rem;font-weight:700;
-  letter-spacing:0.5px;text-transform:uppercase;
-  cursor:pointer;transition:all 0.2s;color:var(--white-soft);
-}
+.ex-opt{padding:9px 18px;border:1.5px solid var(--border);border-radius:4px;background:var(--card2);font-family:'Barlow Condensed',sans-serif;font-size:0.9rem;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;color:var(--white-soft);}
 .ex-opt:hover{border-color:var(--red);background:rgba(232,0,29,0.1);transform:translateY(-1px);}
 .ex-opt.correct-opt{border-color:var(--green);background:var(--green-light);color:var(--green);}
 .ex-opt.wrong-opt{border-color:#ff4444;background:rgba(255,68,68,0.1);color:#ff4444;}
 .ex-feedback{text-align:center;font-size:0.9rem;font-weight:800;margin-bottom:12px;display:none;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px;}
 .ex-feedback.show{display:block;}
-.ex-listen-card{
-  background:var(--card2);border:1.5px solid rgba(100,60,200,0.3);
-  border-radius:var(--radius);padding:22px 20px;margin-bottom:14px;text-align:center;
-}
-.ex-listen-btn{
-  padding:14px 28px;background:#5030c0;color:white;border:none;border-radius:4px;
-  font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:800;
-  letter-spacing:1px;text-transform:uppercase;
-  cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;
-}
-.ex-listen-btn:hover{background:#3a20a0;transform:translateY(-1px);}
+.ex-listen-btn{padding:12px 24px;background:#5030c0;color:white;border:none;border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-size:0.9rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;}
+.ex-listen-btn:hover{background:#3a20a0;}
 .ex-listen-btn.speaking{background:var(--red);animation:pulse 0.8s infinite;}
 .ex-listen-hint{font-size:0.75rem;color:var(--white-muted);margin-bottom:14px;}
-.ex-type-tabs{display:flex;gap:8px;margin-bottom:16px;}
-.ex-type-tab{
-  flex:1;padding:10px;border:1.5px solid var(--border);
-  border-radius:var(--radius-sm);background:var(--card);
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:0.78rem;font-weight:800;letter-spacing:0.5px;text-transform:uppercase;
-  cursor:pointer;color:var(--white-muted);text-align:center;transition:all 0.2s;
-}
-.ex-type-tab.active{border-color:#5030c0;background:rgba(80,48,192,0.15);color:#9070e0;}
 
 /* PRONÚNCIA R */
-.pron-intro{
-  background:var(--card2);border:1.5px solid var(--border);
-  border-left:4px solid var(--yellow);
-  border-radius:var(--radius);padding:18px 20px;margin-bottom:14px;
-}
+.pron-intro{background:var(--card2);border:1.5px solid var(--border);border-left:4px solid var(--yellow);border-radius:var(--radius);padding:18px 20px;margin-bottom:14px;}
 .pron-intro p{font-size:0.85rem;color:var(--white-soft);line-height:1.6;}
 .pron-intro strong{color:var(--yellow);}
 .pron-prog-wrap{background:var(--border);border-radius:3px;height:8px;overflow:hidden;margin-top:10px;}
 .pron-prog-bar{background:linear-gradient(90deg,var(--yellow),var(--red));height:100%;border-radius:3px;transition:width 0.5s;}
-.pron-prog-info{display:flex;justify-content:space-between;margin-top:6px;font-size:0.72rem;color:var(--white-muted);font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.5px;}
-.pron-level-title{
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:0.8rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;
-  color:var(--white-muted);margin:16px 0 8px;padding:6px 12px;
-  background:var(--card2);border-radius:4px;border-left:3px solid var(--yellow);
-}
-.pron-word-card{
-  background:var(--card);border:1.5px solid var(--border);
-  border-radius:var(--radius-sm);padding:14px;margin-bottom:8px;transition:all 0.2s;
-}
+.pron-prog-info{display:flex;justify-content:space-between;margin-top:6px;font-size:0.7rem;color:var(--white-muted);font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:0.5px;}
+.pron-level-title{font-family:'Barlow Condensed',sans-serif;font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--white-muted);margin:16px 0 8px;padding:6px 12px;background:var(--card2);border-radius:4px;border-left:3px solid var(--yellow);}
+.pron-word-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:14px;margin-bottom:8px;transition:all 0.2s;}
 .pron-word-card.practiced{border-color:var(--green-dark);background:var(--green-light);}
 .pron-word-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
-.pron-word-en{
-  font-family:'Barlow Condensed',sans-serif;
-  font-weight:900;font-size:1.1rem;color:var(--white);text-transform:uppercase;letter-spacing:1px;flex:1;
-}
-.pron-r-highlight{color:var(--red);text-decoration:underline;text-decoration-color:rgba(232,0,29,0.5);}
+.pron-word-en{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.1rem;color:var(--white);text-transform:uppercase;letter-spacing:1px;flex:1;}
+.pron-r-highlight{color:var(--red);text-decoration:underline;text-decoration-color:rgba(232,0,29,0.4);}
 .pron-word-tip{font-size:0.78rem;color:var(--white-soft);line-height:1.5;background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:6px;border:1px solid var(--border);}
 .pron-actions{margin-top:8px;}
-.pron-practiced-btn{
-  padding:6px 16px;border-radius:4px;
-  border:1.5px solid var(--border);background:var(--card2);
-  font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;font-weight:800;
-  text-transform:uppercase;letter-spacing:0.5px;
-  cursor:pointer;color:var(--white-muted);transition:all 0.2s;
-}
+.pron-practiced-btn{padding:6px 16px;border-radius:4px;border:1.5px solid var(--border);background:var(--card2);font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;cursor:pointer;color:var(--white-muted);transition:all 0.2s;}
 .pron-practiced-btn:hover{border-color:var(--green);color:var(--green);}
 .pron-practiced-btn.done{border-color:var(--green);background:var(--green-light);color:var(--green);}
 
-/* EUROPA — nova aba */
-.europa-intro{
-  background:linear-gradient(135deg,#001a2a,#0e0e0e);
-  border:1.5px solid #1a4060;border-radius:var(--radius);
-  padding:22px 20px;margin-bottom:14px;position:relative;overflow:hidden;
-}
-.europa-intro::before{content:'🇪🇺';position:absolute;right:16px;top:16px;font-size:2.5rem;opacity:0.2;}
-.europa-intro h3{
-  font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:900;font-style:italic;
-  color:var(--white);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;
-}
-.europa-intro p{font-size:0.84rem;color:#7ab0d0;line-height:1.5;}
-.europa-cat-title{
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;
-  color:#4a9abc;margin-bottom:10px;padding:5px 0;
-  border-bottom:1px solid #1a4060;
-}
-.phrase-card{
-  background:var(--card);border:1.5px solid #1a3040;
-  border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:7px;
-  display:flex;align-items:flex-start;gap:10px;transition:all 0.2s;
-}
+/* EUROPA */
+.europa-hero{background:linear-gradient(135deg,#001a2a 0%,#0e0e0e 100%);border:1.5px solid #1a4060;border-radius:var(--radius);padding:22px 20px;margin-bottom:14px;position:relative;overflow:hidden;}
+.europa-hero::before{content:'🇪🇺';position:absolute;right:16px;top:16px;font-size:2.5rem;opacity:0.18;}
+.europa-hero h3{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:900;font-style:italic;color:var(--white);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.europa-hero p{font-size:0.84rem;color:#7ab0d0;line-height:1.5;}
+.europa-cat-title{font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:#4a9abc;margin-bottom:10px;padding:5px 0;border-bottom:1px solid #1a3040;}
+.phrase-card{background:var(--card);border:1.5px solid #1a3040;border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:7px;display:flex;align-items:flex-start;gap:10px;transition:all 0.2s;}
 .phrase-card:hover{border-color:#2a5070;}
 .phrase-text{flex:1;}
 .phrase-en{font-weight:700;color:#7ab0d0;font-size:0.92rem;}
 .phrase-pt{font-size:0.8rem;color:var(--white-muted);margin-top:2px;}
-.phrase-pron{font-size:0.68rem;background:rgba(74,154,188,0.15);color:#4a9abc;padding:2px 7px;border-radius:3px;font-weight:700;display:inline-block;margin-top:4px;border:1px solid rgba(74,154,188,0.3);}
-.phrase-speak{
-  width:30px;height:30px;border-radius:4px;border:none;
-  background:rgba(74,154,188,0.15);color:#4a9abc;
-  cursor:pointer;font-size:0.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s;margin-top:2px;
-}
+.phrase-pron{font-size:0.68rem;background:rgba(74,154,188,0.12);color:#4a9abc;padding:2px 7px;border-radius:3px;font-weight:700;display:inline-block;margin-top:4px;border:1px solid rgba(74,154,188,0.25);}
+.phrase-speak{width:30px;height:30px;border-radius:4px;border:none;background:rgba(74,154,188,0.12);color:#4a9abc;cursor:pointer;font-size:0.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s;margin-top:2px;}
 .phrase-speak:hover{background:#4a9abc;color:white;}
 .phrase-speak.speaking{background:var(--red);color:white;animation:pulse 0.6s infinite;}
 
-/* TOAST */
-.toast{
-  position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);
-  background:#111;border:1.5px solid var(--red);border-radius:4px;
-  padding:12px 22px;font-size:0.88rem;font-weight:700;color:white;
-  font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px;
-  transition:transform 0.35s ease;z-index:999;white-space:nowrap;
-  box-shadow:var(--shadow-red);
-}
-.toast.show{transform:translateX(-50%) translateY(0);}
+/* DESAFIO */
+.challenge-item{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:8px;display:flex;align-items:flex-start;gap:12px;transition:all 0.2s;}
+.challenge-item.done{background:var(--green-light);border-color:var(--green-dark);}
+.challenge-item.locked{opacity:0.4;}
+.challenge-num{width:32px;height:32px;border-radius:4px;background:rgba(232,0,29,0.15);color:var(--red);font-weight:900;font-size:0.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Barlow Condensed',sans-serif;}
+.challenge-item.done .challenge-num{background:var(--green);color:white;}
+.challenge-body{flex:1;}
+.challenge-title{font-weight:800;font-size:0.88rem;color:var(--white);}
+.challenge-desc{font-size:0.76rem;color:var(--white-soft);margin-top:3px;line-height:1.4;}
+.challenge-btn{padding:5px 14px;border-radius:4px;border:1.5px solid var(--red);background:transparent;font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;font-weight:800;cursor:pointer;color:var(--red);transition:all 0.2s;margin-top:6px;text-transform:uppercase;letter-spacing:0.5px;}
+.challenge-btn:hover{background:rgba(232,0,29,0.1);}
+.challenge-btn.done-btn{border-color:var(--green);color:var(--green);}
 
-/* GOAL DAYS TRACKER */
-.goal-days-tracker{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px;}
-.goal-day-dot{width:28px;height:28px;border-radius:3px;border:1.5px solid var(--border);background:var(--bg);font-size:0.58rem;color:var(--white-muted);font-weight:800;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;}
-.goal-day-dot.done{background:var(--red);border-color:var(--red-dark);color:white;}
+/* TOAST */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:#111;border:1.5px solid var(--red);border-radius:4px;padding:12px 22px;font-size:0.88rem;font-weight:700;color:white;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px;transition:transform 0.35s ease;z-index:999;white-space:nowrap;box-shadow:var(--shadow-red);}
+.toast.show{transform:translateX(-50%) translateY(0);}
 </style>
 </head>
 <body>
 
 <div class="header-flag"></div>
-
 <div class="header">
   <div class="header-left">
-    <h1>Inglês do <span>Artur</span> 🏎️</h1>
-    <div class="subtitle" id="headerDate"></div>
+    <h1>Inglês do <span>Arthur</span> 🏎️</h1>
+    <div class="sub" id="headerDate"></div>
   </div>
   <div class="streak-badge">🔥 <span id="streakCount">0</span> dias</div>
 </div>
 
 <nav class="nav">
   <button class="nav-btn active" onclick="showSection('home',this)">🏠 Início</button>
-  <button class="nav-btn" onclick="showSection('vocab',this)">📚 Vocab</button>
+  <button class="nav-btn" onclick="showSection('vocab',this)">📚 Vocabulário</button>
   <button class="nav-btn" onclick="showSection('quiz',this)">🃏 Quiz</button>
   <button class="nav-btn" onclick="showSection('exercises',this)">✍️ Exercícios</button>
   <button class="nav-btn" onclick="showSection('pron',this)">🗣️ Pronúncia R</button>
   <button class="nav-btn" onclick="showSection('europa',this)">🇪🇺 Europa</button>
+  <button class="nav-btn" onclick="showSection('desafio',this)">🏁 Desafio</button>
 </nav>
 
 <div class="main">
@@ -489,8 +319,8 @@ body{
   <!-- HOME -->
   <div id="section-home" class="section active">
     <div class="hero-card">
-      <h2>Bora aprender<br><em>inglês!</em> 💪</h2>
-      <p>Cada palavra é uma volta a mais no circuito. Consistência vence corridas — e vence o ENEM também.</p>
+      <h2 id="welcomeMsg">Bora aprender, <em>Arthur!</em> 💪</h2>
+      <p>Cada palavra nova é uma volta a mais. Consistência vence corridas — e vence no ENEM também.</p>
     </div>
 
     <div class="frase-card">
@@ -508,24 +338,24 @@ body{
     </div>
 
     <div class="card">
-      <div class="card-title">📅 <span>Semana atual</span></div>
+      <div class="card-title">📅 <span class="hl">Semana atual</span></div>
       <div class="week-tracker" id="weekTracker"></div>
-      <div style="font-size:0.7rem;color:var(--white-muted);text-align:center;margin-top:6px;">🟥 dias praticados</div>
+      <div style="font-size:0.68rem;color:var(--white-muted);text-align:center;margin-top:6px;">🟥 dias praticados</div>
     </div>
 
     <div class="card">
-      <div class="card-title">🎯 <span>Meta do Dia</span></div>
+      <div class="card-title">🎯 <span class="hl">Meta do Dia</span></div>
       <div id="dailyGoalsContainer"></div>
     </div>
 
     <div class="card">
-      <div class="card-title">🏆 <span>Dias com todas as metas</span></div>
-      <div class="goal-days-tracker" id="goalDaysTracker"></div>
-      <div style="font-size:0.7rem;color:var(--white-muted);margin-top:6px;">🔴 dias que você completou tudo</div>
+      <div class="card-title">🏆 <span class="hl">Dias com todas as metas</span></div>
+      <div class="goal-days-wrap" id="goalDaysTracker"></div>
+      <div style="font-size:0.68rem;color:var(--white-muted);margin-top:6px;">🔴 dias que você completou tudo</div>
     </div>
 
     <div class="card">
-      <div class="card-title">🏅 <span>Conquistas</span></div>
+      <div class="card-title">🏅 <span class="hl">Conquistas</span></div>
       <div class="badges-grid" id="badgesGrid"></div>
     </div>
   </div>
@@ -533,7 +363,7 @@ body{
   <!-- VOCAB -->
   <div id="section-vocab" class="section">
     <div class="card">
-      <div class="card-title">📚 <span>Escolha um tema</span> — toque ⭐ para salvar palavras aprendidas!</div>
+      <div class="card-title">📚 <span class="hl">Escolha um tema</span> — 🔊 ouvir | ⭐ marcar como aprendida</div>
       <div class="pack-grid" id="packGrid"></div>
     </div>
     <div id="vocabListContainer"></div>
@@ -541,55 +371,46 @@ body{
 
   <!-- QUIZ -->
   <div id="section-quiz" class="section">
-    <div class="quiz-type-tabs" id="quizTypeTabs">
-      <button class="quiz-type-tab active" onclick="setQuizType('vocab',this)">📚 Vocab</button>
+    <div class="quiz-type-tabs">
+      <button class="quiz-type-tab active" onclick="setQuizType('vocab',this)">📚 Vocabulário</button>
       <button class="quiz-type-tab" onclick="setQuizType('mixed',this)">🔀 Misturado</button>
-    </div>
-    <div class="quiz-daily-goal">
-      <div class="quiz-goal-top">
-        <span class="quiz-goal-label">⚡ Meta: 3 quiz hoje</span>
-        <span class="quiz-goal-count" id="quizGoalCount">0 / 3</span>
-      </div>
-      <div class="quiz-goal-bar-wrap">
-        <div class="quiz-goal-bar" id="quizGoalBar" style="width:0%"></div>
-      </div>
     </div>
     <div class="quiz-score-bar" id="quizScoreBar"></div>
     <div class="mastered-banner" id="masteredBanner"></div>
-    <div id="quizContainer"></div>
+    <div class="quiz-card" id="quizCard"></div>
   </div>
 
   <!-- EXERCISES -->
   <div id="section-exercises" class="section">
-    <div class="ex-type-tabs">
-      <button class="ex-type-tab active" onclick="setExType('fill',this)">✍️ Complete a frase</button>
-      <button class="ex-type-tab" onclick="setExType('listen',this)">🎧 Ouça e complete</button>
-    </div>
-    <div id="exContainer"></div>
+    <div id="exContent"></div>
   </div>
 
   <!-- PRONÚNCIA R -->
   <div id="section-pron" class="section">
     <div class="pron-intro">
-      <p>O <strong>R do inglês</strong> é diferente do R do nordeste! Aqui ele é <strong>suave e retroflexo</strong> — a língua dobra levemente para trás, sem vibrar a garganta. Vamos treinar nível por nível. 🏁</p>
-      <div class="pron-prog-wrap">
-        <div class="pron-prog-bar" id="pronProgBar" style="width:0%"></div>
-      </div>
-      <div class="pron-prog-info">
-        <span id="pronProgText">0 palavras praticadas</span>
-        <span id="pronProgPct">0%</span>
-      </div>
+      <p>O <strong>R do inglês</strong> é diferente do R do nordeste! Aqui ele é <strong>suave e retroflexo</strong> — a língua dobra levemente para trás, sem vibrar a garganta. Treina nível por nível! 🏁</p>
+      <div class="pron-prog-wrap"><div class="pron-prog-bar" id="pronProgBar" style="width:0%"></div></div>
+      <div class="pron-prog-info"><span id="pronProgText">0 palavras praticadas</span><span id="pronProgPct">0%</span></div>
     </div>
     <div id="pronContent"></div>
   </div>
 
   <!-- EUROPA -->
   <div id="section-europa" class="section">
-    <div class="europa-intro">
+    <div class="europa-hero">
       <h3>🌍 Inglês para a Europa</h3>
-      <p>Frases essenciais para quando você vier morar ou estudar aqui. Aeroporto, universidade, trabalho — tudo que você vai precisar no dia a dia.</p>
+      <p>Frases essenciais para quando você vier morar ou estudar aqui. Aeroporto, universidade, trabalho — tudo que vai precisar no dia a dia.</p>
     </div>
     <div id="europaContent"></div>
+  </div>
+
+  <!-- DESAFIO -->
+  <div id="section-desafio" class="section">
+    <div class="card" style="background:linear-gradient(135deg,#1a0a00,#0e0e0e);border-color:var(--yellow);">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:900;font-style:italic;color:var(--white);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">🏁 Desafio dos 7 Dias</div>
+      <p style="font-size:0.84rem;color:var(--white-soft);line-height:1.5;">Uma tarefa por dia em inglês — pequenas, práticas, e do seu mundo. Complete todas para ganhar o badge de Campeão!</p>
+    </div>
+    <div id="challengeContent"></div>
   </div>
 
 </div>
@@ -599,38 +420,70 @@ body{
 <script>
 // ══ DATA ══════════════════════════════════════════════
 
-const DAILY_PHRASES = [
-  {en:'The race starts in five minutes!', pt:'A corrida começa em cinco minutos!', tip:'📖 Subject + verb + time → sujeito + verbo + tempo'},
-  {en:'I need to study every day.', pt:'Preciso estudar todo dia.', tip:'📖 I + need + to + verb → Eu + preciso + fazer algo'},
-  {en:'How fast is that car?', pt:'Quão rápido é aquele carro?', tip:'📖 How + adjective + is + subject? → pergunta de qualidade'},
-  {en:'He is the best driver in the world.', pt:'Ele é o melhor piloto do mundo.', tip:'📖 He + is + the best + noun → superlativo'},
-  {en:'I am learning English every day.', pt:'Estou aprendendo inglês todo dia.', tip:'📖 I + am + verb-ing → presente contínuo'},
-  {en:'The engine is very powerful.', pt:'O motor é muito potente.', tip:'📖 Subject + is + very + adjective'},
-  {en:'Can I speak English with you?', pt:'Posso falar inglês com você?', tip:'📖 Can + I + verb? → pedido/permissão'},
-  {en:'Where is the university?', pt:'Onde fica a universidade?', tip:'📖 Where + is + lugar? → localização'},
-  {en:'I want to live in Europe.', pt:'Quero morar na Europa.', tip:'📖 I + want + to + verb → desejo/intenção'},
-  {en:'The truck driver works all night.', pt:'O caminhoneiro trabalha a noite toda.', tip:'📖 Subject + verb + time expression → rotina'},
-  {en:'She passed the exam with flying colors.', pt:'Ela passou no exame com louvor.', tip:'📖 Expressão idiomática para aprovação'},
-  {en:'We need to practice to get better.', pt:'Precisamos praticar para melhorar.', tip:'📖 We + need + to + verb + to + verb → propósito'},
-  {en:'The championship is in three weeks.', pt:'O campeonato é em três semanas.', tip:'📖 Subject + is + in + time → futuro próximo'},
-  {en:'I don\'t understand. Can you repeat?', pt:'Não entendo. Pode repetir?', tip:'📖 I + don\'t + verb → negativa simples'},
-  {en:'Thank you very much!', pt:'Muito obrigado!', tip:'📖 Frase essencial — use sempre!'},
-  {en:'How much does it cost?', pt:'Quanto custa?', tip:'📖 How much + does + it + cost? → preço'},
-  {en:'I am from Brazil.', pt:'Sou do Brasil.', tip:'📖 I + am + from + country → origem'},
-  {en:'The pit stop took only two seconds.', pt:'O pit stop levou apenas dois segundos.', tip:'📖 Subject + verb + only + number → precisão'},
-  {en:'I need a visa to travel.', pt:'Preciso de visto para viajar.', tip:'📖 I + need + noun + to + verb → necessidade'},
-  {en:'What time does the class start?', pt:'Que horas começa a aula?', tip:'📖 What time + does + subject + verb? → horário'},
-  {en:'He drives trucks across Europe.', pt:'Ele dirige caminhões pela Europa.', tip:'📖 Subject + verb + noun + preposition + place'},
-  {en:'I am working hard to pass.', pt:'Estou trabalhando duro para passar.', tip:'📖 I + am + verb-ing + to + verb → esforço/objetivo'},
-  {en:'The Netherlands is a beautiful country.', pt:'A Holanda é um país lindo.', tip:'📖 Country + is + adjective + noun'},
-  {en:'Do you speak English?', pt:'Você fala inglês?', tip:'📖 Do + you + verb? → pergunta simples'},
-  {en:'I passed the test!', pt:'Passei no teste!', tip:'📖 I + passed + noun → passado simples'},
-  {en:'The race track is 5 km long.', pt:'A pista de corrida tem 5 km.', tip:'📖 Subject + is + measurement → dimensão'},
-  {en:'Every champion was once a beginner.', pt:'Todo campeão já foi um iniciante.', tip:'📖 Motivação! Every + noun + was + once + noun'},
-  {en:'I need to fill in this form.', pt:'Preciso preencher este formulário.', tip:'📖 I + need + to + phrasal verb → burocracia'},
+const DAILY_PHRASES=[
+  {en:'The race starts in five minutes!',pt:'A corrida começa em cinco minutos!',tip:'📖 Subject + verb + in + time → A corrida começa em + tempo'},
+  {en:'I need to study every day.',pt:'Preciso estudar todo dia.',tip:'📖 I + need + to + verb → Eu preciso + fazer algo'},
+  {en:'How fast is that car?',pt:'Quão rápido é aquele carro?',tip:'📖 How + adjective + is + subject? → pergunta de qualidade'},
+  {en:'He is the best driver in the world.',pt:'Ele é o melhor piloto do mundo.',tip:'📖 He + is + the best + noun → superlativo'},
+  {en:'I am learning English every day.',pt:'Estou aprendendo inglês todo dia.',tip:'📖 I + am + verb-ing → presente contínuo'},
+  {en:'The engine is very powerful.',pt:'O motor é muito potente.',tip:'📖 Subject + is + very + adjective'},
+  {en:'Can I speak English with you?',pt:'Posso falar inglês com você?',tip:'📖 Can + I + verb? → pedido de permissão'},
+  {en:'Where is the university?',pt:'Onde fica a universidade?',tip:'📖 Where + is + lugar? → localização'},
+  {en:'I want to live in Europe.',pt:'Quero morar na Europa.',tip:'📖 I + want + to + verb → desejo'},
+  {en:'The truck driver works all night.',pt:'O caminhoneiro trabalha a noite toda.',tip:'📖 Subject + verb + time expression → rotina'},
+  {en:'I passed the exam!',pt:'Passei no exame!',tip:'📖 I + passed + noun → passado simples'},
+  {en:'We need to practice to get better.',pt:'Precisamos praticar para melhorar.',tip:'📖 We + need + to + verb + to + verb → propósito'},
+  {en:'The championship is in three weeks.',pt:'O campeonato é em três semanas.',tip:'📖 Subject + is + in + time → futuro próximo'},
+  {en:'I don\'t understand. Can you repeat?',pt:'Não entendo. Pode repetir?',tip:'📖 I + don\'t + verb → negativa simples'},
+  {en:'Thank you very much!',pt:'Muito obrigado!',tip:'📖 Frase essencial — use sempre! 👊'},
+  {en:'How much does it cost?',pt:'Quanto custa?',tip:'📖 How much + does + it + cost? → preço'},
+  {en:'I am from Brazil.',pt:'Sou do Brasil.',tip:'📖 I + am + from + country → origem'},
+  {en:'The pit stop took only two seconds.',pt:'O pit stop levou apenas dois segundos.',tip:'📖 Subject + verb + only + number → precisão'},
+  {en:'I need a visa to travel.',pt:'Preciso de visto para viajar.',tip:'📖 I + need + noun + to + verb → necessidade'},
+  {en:'What time does the class start?',pt:'Que horas começa a aula?',tip:'📖 What time + does + subject + verb? → horário'},
+  {en:'He drives trucks across Europe.',pt:'Ele dirige caminhões pela Europa.',tip:'📖 Subject + verb + noun + preposition + place'},
+  {en:'I am working hard to pass.',pt:'Estou trabalhando duro para passar.',tip:'📖 I + am + verb-ing + to + verb → esforço'},
+  {en:'The Netherlands is a beautiful country.',pt:'A Holanda é um país lindo.',tip:'📖 Country + is + adjective + noun'},
+  {en:'Do you speak English?',pt:'Você fala inglês?',tip:'📖 Do + you + verb? → pergunta simples'},
+  {en:'Every champion was once a beginner.',pt:'Todo campeão já foi um iniciante.',tip:'📖 Every + noun + was + once + noun → motivação!'},
+  {en:'The race track is 5 km long.',pt:'A pista de corrida tem 5 km.',tip:'📖 Subject + is + measurement → dimensão'},
+  {en:'I need to fill in this form.',pt:'Preciso preencher este formulário.',tip:'📖 I + need + to + phrasal verb → burocracia'},
+  {en:'She passed the exam with flying colors.',pt:'Ela passou no exame com louvor.',tip:'📖 Expressão idiomática para aprovação com excelência'},
 ];
 
-const VOCAB_PACKS = [
+const PRONOUNS_DATA=[
+  {en:'I',    pt:'Eu',                    pron:'ai',   ex:'I am happy.'},
+  {en:'You',  pt:'Você / Tu',             pron:'yu',   ex:'You are great.'},
+  {en:'He',   pt:'Ele',                   pron:'hi',   ex:'He is the driver.'},
+  {en:'She',  pt:'Ela',                   pron:'chi',  ex:'She is my friend.'},
+  {en:'It',   pt:'Isso / Ele/Ela (coisa)',pron:'it',   ex:'It is very fast.'},
+  {en:'We',   pt:'Nós',                   pron:'uî',   ex:'We are learning.'},
+  {en:'They', pt:'Eles / Elas',           pron:'déi',  ex:'They are racing.'},
+];
+
+const STRUCTURES_DATA=[
+  {formula:[{text:'Sujeito',type:'subject'},{text:'+',type:'plus'},{text:'Verbo to be',type:'verb'},{text:'+',type:'plus'},{text:'Adjetivo',type:'complement'}],
+   examples:[{en:'I am ready.',pt:'Estou pronto.',speak:'I am ready'},{en:'He is fast.',pt:'Ele é rápido.',speak:'He is fast'},{en:'We are learning.',pt:'Estamos aprendendo.',speak:'We are learning'}]},
+  {formula:[{text:'Sujeito',type:'subject'},{text:'+',type:'plus'},{text:'Verbo',type:'verb'},{text:'+',type:'plus'},{text:'Complemento',type:'complement'}],
+   examples:[{en:'I need water.',pt:'Preciso de água.',speak:'I need water'},{en:'He drives trucks.',pt:'Ele dirige caminhões.',speak:'He drives trucks'},{en:'I want to pass.',pt:'Quero passar.',speak:'I want to pass'}]},
+  {formula:[{text:'Where',type:'subject'},{text:'+',type:'plus'},{text:'is',type:'verb'},{text:'+',type:'plus'},{text:'Lugar?',type:'complement'}],
+   examples:[{en:'Where is the station?',pt:'Onde fica a estação?',speak:'Where is the station'},{en:'Where is the university?',pt:'Onde fica a universidade?',speak:'Where is the university'}]},
+];
+
+const BASIC_VERBS=[
+  {en:'am / is / are',pt:'sou / estou / é / está',pron:'em / iz / ar'},
+  {en:'have',pt:'ter / tenho',pron:'hev'},
+  {en:'need',pt:'precisar',pron:'nîd'},
+  {en:'want',pt:'querer',pron:'uont'},
+  {en:'drive',pt:'dirigir',pron:'draiv'},
+  {en:'go',pt:'ir',pron:'gô'},
+  {en:'study',pt:'estudar',pron:'stâ-di'},
+  {en:'work',pt:'trabalhar',pron:'uêrk'},
+  {en:'pass',pt:'passar (em prova)',pron:'pas'},
+  {en:'understand',pt:'entender',pron:'ân-der-stend'},
+];
+
+const VOCAB_PACKS=[
   {id:'f1',name:'Fórmula 1',emoji:'🏎️',words:[
     {en:'race',pt:'corrida',pron:'réis',ex:'"The race starts now."'},
     {en:'driver',pt:'piloto',pron:'dráiver',ex:'"He is a great driver."'},
@@ -649,50 +502,38 @@ const VOCAB_PACKS = [
     {en:'highway',pt:'rodovia',pron:'hái-uei',ex:'"Long highway ahead."'},
     {en:'fuel',pt:'combustível',pron:'fiúl',ex:'"Need more fuel."'},
     {en:'delivery',pt:'entrega',pron:'di-lív-ri',ex:'"Delivery on time."'},
-    {en:'freight',pt:'frete/carga',pron:'fréit',ex:'"Freight is ready."'},
+    {en:'freight',pt:'frete / carga',pron:'fréit',ex:'"Freight is ready."'},
     {en:'route',pt:'rota',pron:'rût',ex:'"New route planned."'},
-    {en:'breakdown',pt:'pane/quebra',pron:'bréik-daun',ex:'"Truck breakdown."'},
+    {en:'breakdown',pt:'pane / quebra',pron:'bréik-daun',ex:'"Truck breakdown."'},
     {en:'mechanic',pt:'mecânico',pron:'me-kâ-nik',ex:'"Call the mechanic."'},
-    {en:'trailer',pt:'reboque/carreta',pron:'tréi-ler',ex:'"Long trailer ahead."'},
+    {en:'trailer',pt:'reboque / carreta',pron:'tréi-ler',ex:'"Long trailer ahead."'},
   ]},
   {id:'cars',name:'Carros & Motor',emoji:'🚗',words:[
     {en:'engine',pt:'motor',pron:'én-djin',ex:'"Powerful engine."'},
-    {en:'gear',pt:'marcha/engrenagem',pron:'gîr',ex:'"Change gear now."'},
+    {en:'gear',pt:'marcha / engrenagem',pron:'gîr',ex:'"Change gear now."'},
     {en:'brake',pt:'freio',pron:'bréik',ex:'"Hit the brakes!"'},
     {en:'acceleration',pt:'aceleração',pron:'ak-sel-er-éi-chon',ex:'"Amazing acceleration."'},
-    {en:'horsepower',pt:'cavalos de potência',pron:'hórs-pau-er',ex:'"800 horsepower engine."'},
-    {en:'torque',pt:'torque',pron:'tork',ex:'"High torque."'},
+    {en:'horsepower',pt:'cavalos de potência',pron:'hórs-pau-er',ex:'"800 horsepower!"'},
+    {en:'turbo',pt:'turbo',pron:'tér-bô',ex:'"Turbo kicks in."'},
     {en:'suspension',pt:'suspensão',pron:'sas-pén-chon',ex:'"Good suspension."'},
     {en:'exhaust',pt:'escapamento',pron:'ex-ôst',ex:'"Loud exhaust sound."'},
-    {en:'turbo',pt:'turbo',pron:'tér-bô',ex:'"Turbo kicks in."'},
-    {en:'grip',pt:'aderência/grip',pron:'grip',ex:'"Great grip on track."'},
+    {en:'grip',pt:'aderência / grip',pron:'grip',ex:'"Great grip on track."'},
+    {en:'torque',pt:'torque',pron:'tork',ex:'"High torque."'},
   ]},
   {id:'enem',name:'ENEM & Estudos',emoji:'📝',words:[
-    {en:'exam',pt:'prova/exame',pron:'eg-zém',ex:'"I passed the exam."'},
-    {en:'essay',pt:'redação/ensaio',pron:'és-ei',ex:'"Write an essay."'},
+    {en:'exam',pt:'prova / exame',pron:'eg-zém',ex:'"I passed the exam."'},
+    {en:'essay',pt:'redação / ensaio',pron:'és-ei',ex:'"Write an essay."'},
     {en:'scholarship',pt:'bolsa de estudos',pron:'skó-ler-ship',ex:'"I got a scholarship."'},
     {en:'university',pt:'universidade',pron:'iu-ni-vér-si-ti',ex:'"Top university."'},
-    {en:'degree',pt:'diploma/graduação',pron:'di-grî',ex:'"Bachelor\'s degree."'},
-    {en:'subject',pt:'matéria/disciplina',pron:'sâb-djekt',ex:'"Favorite subject."'},
+    {en:'degree',pt:'diploma / graduação',pron:'di-grî',ex:'"Bachelor\'s degree."'},
+    {en:'subject',pt:'matéria / disciplina',pron:'sâb-djekt',ex:'"Favorite subject."'},
     {en:'grade',pt:'nota',pron:'gréid',ex:'"Good grade!"'},
     {en:'research',pt:'pesquisa',pron:'ri-sérch',ex:'"Do your research."'},
-    {en:'apply',pt:'se inscrever/candidatar',pron:'a-plái',ex:'"Apply to the program."'},
+    {en:'apply',pt:'se inscrever',pron:'a-plái',ex:'"Apply to the program."'},
     {en:'deadline',pt:'prazo final',pron:'ded-lain',ex:'"Don\'t miss the deadline."'},
   ]},
-  {id:'europe',name:'Vida na Europa',emoji:'🌍',words:[
-    {en:'visa',pt:'visto',pron:'vî-za',ex:'"I need a visa."'},
-    {en:'permit',pt:'autorização/licença',pron:'pér-mit',ex:'"Work permit required."'},
-    {en:'rent',pt:'alugar/aluguel',pron:'rent',ex:'"Rent an apartment."'},
-    {en:'insurance',pt:'seguro',pron:'in-shú-rans',ex:'"Health insurance."'},
-    {en:'contract',pt:'contrato',pron:'kón-trekt',ex:'"Sign the contract."'},
-    {en:'bank account',pt:'conta bancária',pron:'benk a-káunt',ex:'"Open a bank account."'},
-    {en:'registration',pt:'cadastro/registro',pron:'red-jis-tréi-chon',ex:'"Fill in registration."'},
-    {en:'neighborhood',pt:'bairro/vizinhança',pron:'néi-ber-hud',ex:'"Nice neighborhood."'},
-    {en:'public transport',pt:'transporte público',pron:'pâb-lik tráns-port',ex:'"Use public transport."'},
-    {en:'appointment',pt:'consulta/compromisso',pron:'a-póint-ment',ex:'"Doctor\'s appointment."'},
-  ]},
   {id:'daily',name:'Dia a Dia',emoji:'💬',words:[
-    {en:'good morning',pt:'bom dia',pron:'gud mór-ning',ex:'"Good morning, sir!"'},
+    {en:'good morning',pt:'bom dia',pron:'gud mór-ning',ex:'"Good morning!"'},
     {en:'thank you',pt:'obrigado',pron:'thênk yu',ex:'"Thank you very much."'},
     {en:'excuse me',pt:'com licença',pron:'ex-kyûz mî',ex:'"Excuse me, where is...?"'},
     {en:'how much',pt:'quanto custa',pron:'hau mâtch',ex:'"How much is this?"'},
@@ -700,30 +541,49 @@ const VOCAB_PACKS = [
     {en:'where is',pt:'onde fica',pron:'uêr iz',ex:'"Where is the station?"'},
     {en:'I don\'t understand',pt:'não entendo',pron:'ai dônt ân-der-stend',ex:'"I don\'t understand."'},
     {en:'can you repeat',pt:'pode repetir',pron:'ken yu ri-pît',ex:'"Can you repeat, please?"'},
-    {en:'my name is',pt:'meu nome é',pron:'mai néim iz',ex:'"My name is Artur."'},
+    {en:'my name is',pt:'meu nome é',pron:'mai néim iz',ex:'"My name is Arthur."'},
     {en:'nice to meet you',pt:'prazer em te conhecer',pron:'nais tu mît yu',ex:'"Nice to meet you!"'},
+  ]},
+  {id:'europe',name:'Vida na Europa',emoji:'🌍',words:[
+    {en:'visa',pt:'visto',pron:'vî-za',ex:'"I need a visa."'},
+    {en:'permit',pt:'autorização / licença',pron:'pér-mit',ex:'"Work permit required."'},
+    {en:'rent',pt:'alugar / aluguel',pron:'rent',ex:'"Rent an apartment."'},
+    {en:'insurance',pt:'seguro',pron:'in-shú-rans',ex:'"Health insurance."'},
+    {en:'contract',pt:'contrato',pron:'kón-trekt',ex:'"Sign the contract."'},
+    {en:'bank account',pt:'conta bancária',pron:'benk a-káunt',ex:'"Open a bank account."'},
+    {en:'registration',pt:'cadastro / registro',pron:'red-jis-tréi-chon',ex:'"Fill in registration."'},
+    {en:'neighborhood',pt:'bairro / vizinhança',pron:'néi-ber-hud',ex:'"Nice neighborhood."'},
+    {en:'public transport',pt:'transporte público',pron:'pâb-lik tráns-port',ex:'"Use public transport."'},
+    {en:'appointment',pt:'consulta / compromisso',pron:'a-póint-ment',ex:'"Doctor\'s appointment."'},
   ]},
 ];
 
-const EXERCISES_FILL = [
-  {pt:'A corrida começa agora.',speak:'The race starts now',blank:'starts',sentence:'The race ___ now.',options:['starts','started','starting','start']},
-  {pt:'Eu preciso estudar mais.',speak:'I need to study more',blank:'study',sentence:'I need to ___ more.',options:['study','studying','studied','studies']},
-  {pt:'Ele é o melhor piloto.',speak:'He is the best driver',blank:'best',sentence:'He is the ___ driver.',options:['best','better','good','fast']},
-  {pt:'Onde fica a universidade?',speak:'Where is the university',blank:'Where',sentence:'___ is the university?',options:['Where','What','How','Who']},
-  {pt:'Eu quero morar na Europa.',speak:'I want to live in Europe',blank:'live',sentence:'I want to ___ in Europe.',options:['live','living','lived','lives']},
-  {pt:'O motor é muito potente.',speak:'The engine is very powerful',blank:'powerful',sentence:'The engine is very ___.',options:['powerful','power','powerfully','powered']},
-  {pt:'Preciso de um visto para viajar.',speak:'I need a visa to travel',blank:'visa',sentence:'I need a ___ to travel.',options:['visa','ticket','card','permit']},
-  {pt:'Ele faz o pit stop rápido.',speak:'He makes a quick pit stop',blank:'quick',sentence:'He makes a ___ pit stop.',options:['quick','quickly','quicker','speed']},
-  {pt:'Posso falar inglês?',speak:'Can I speak English',blank:'Can',sentence:'___ I speak English?',options:['Can','Do','Is','Am']},
-  {pt:'Eu não entendo.',speak:'I don\'t understand',blank:'understand',sentence:'I don\'t ___.',options:['understand','understanding','understood','knows']},
-];
-
-const EXERCISES_LISTEN = [
-  {speak:'The race is starting now!',pt:'A corrida está começando agora!',blank:'starting',sentence:'The race is ___ now!',options:['starting','started','starts','start']},
-  {speak:'I need to pass the exam.',pt:'Preciso passar no exame.',blank:'pass',sentence:'I need to ___ the exam.',options:['pass','passing','passed','passed']},
-  {speak:'He drives the truck all day.',pt:'Ele dirige o caminhão o dia todo.',blank:'truck',sentence:'He drives the ___ all day.',options:['truck','car','bike','bus']},
-  {speak:'Where is the airport?',pt:'Onde fica o aeroporto?',blank:'airport',sentence:'Where is the ___?',options:['airport','station','school','hospital']},
-  {speak:'She got a scholarship.',pt:'Ela ganhou uma bolsa de estudos.',blank:'scholarship',sentence:'She got a ___.',options:['scholarship','degree','grade','exam']},
+const ALL_EXERCISES=[
+  {sentence:['The','race','_____','now','.'],blank:'starts',wrong:['started','starting','start'],pt:'A corrida começa agora.',speak:'The race starts now',listen:false},
+  {sentence:['I','need','to','_____','more','.'],blank:'study',wrong:['studying','studied','studies'],pt:'Preciso estudar mais.',speak:'I need to study more',listen:true},
+  {sentence:['He','is','the','_____','driver','.'],blank:'best',wrong:['better','good','fast'],pt:'Ele é o melhor piloto.',speak:'He is the best driver',listen:false},
+  {sentence:['_____','is','the','university','?'],blank:'Where',wrong:['What','How','Who'],pt:'Onde fica a universidade?',speak:'Where is the university',listen:true},
+  {sentence:['I','want','to','_____','in','Europe','.'],blank:'live',wrong:['living','lived','lives'],pt:'Quero morar na Europa.',speak:'I want to live in Europe',listen:false},
+  {sentence:['The','engine','is','very','_____','.'],blank:'powerful',wrong:['power','quickly','speed'],pt:'O motor é muito potente.',speak:'The engine is very powerful',listen:true},
+  {sentence:['I','need','a','_____','to','travel','.'],blank:'visa',wrong:['ticket','card','permit'],pt:'Preciso de um visto para viajar.',speak:'I need a visa to travel',listen:false},
+  {sentence:['Can','I','_____','English','?'],blank:'speak',wrong:['spoke','speaking','says'],pt:'Posso falar inglês?',speak:'Can I speak English',listen:true},
+  {sentence:['I','don\'t','_____','.'],blank:'understand',wrong:['understanding','understood','knows'],pt:'Não entendo.',speak:'I don\'t understand',listen:false},
+  {sentence:['He','_____','trucks','across','Europe','.'],blank:'drives',wrong:['drive','drove','driving'],pt:'Ele dirige caminhões pela Europa.',speak:'He drives trucks across Europe',listen:true},
+  {sentence:['The','pit','stop','was','very','_____','.'],blank:'fast',wrong:['faster','slow','quick'],pt:'O pit stop foi muito rápido.',speak:'The pit stop was very fast',listen:false},
+  {sentence:['I','_____','from','Brazil','.'],blank:'am',wrong:['is','are','be'],pt:'Sou do Brasil.',speak:'I am from Brazil',listen:true},
+  {sentence:['She','got','a','_____','.'],blank:'scholarship',wrong:['degree','grade','exam'],pt:'Ela ganhou uma bolsa de estudos.',speak:'She got a scholarship',listen:false},
+  {sentence:['_____','is','the','airport','?'],blank:'Where',wrong:['What','How','Who'],pt:'Onde fica o aeroporto?',speak:'Where is the airport',listen:true},
+  {sentence:['I','need','to','_____','the','exam','.'],blank:'pass',wrong:['passed','passing','study'],pt:'Preciso passar no exame.',speak:'I need to pass the exam',listen:false},
+  {sentence:['The','truck','is','on','the','_____','.'],blank:'highway',wrong:['road','route','street'],pt:'O caminhão está na rodovia.',speak:'The truck is on the highway',listen:true},
+  {sentence:['He','is','_____','hard','every','day','.'],blank:'working',wrong:['work','worked','works'],pt:'Ele está trabalhando duro todo dia.',speak:'He is working hard every day',listen:false},
+  {sentence:['I','am','_____','English','now','.'],blank:'learning',wrong:['learn','learned','study'],pt:'Estou aprendendo inglês agora.',speak:'I am learning English now',listen:true},
+  {sentence:['The','_____','is','very','loud','.'],blank:'exhaust',wrong:['engine','gear','brake'],pt:'O escapamento é muito barulhento.',speak:'The exhaust is very loud',listen:false},
+  {sentence:['What','time','does','the','class','_____','?'],blank:'start',wrong:['starts','started','begin'],pt:'Que horas começa a aula?',speak:'What time does the class start',listen:true},
+  {sentence:['I','need','to','open','a','bank','_____','.'],blank:'account',wrong:['visa','permit','contract'],pt:'Preciso abrir uma conta bancária.',speak:'I need to open a bank account',listen:false},
+  {sentence:['He','won','the','_____','!'],blank:'championship',wrong:['race','podium','lap'],pt:'Ele venceu o campeonato!',speak:'He won the championship',listen:true},
+  {sentence:['Thank','you','very','_____','!'],blank:'much',wrong:['many','lot','more'],pt:'Muito obrigado!',speak:'Thank you very much',listen:false},
+  {sentence:['Don\'t','miss','the','_____','!'],blank:'deadline',wrong:['exam','grade','apply'],pt:'Não perca o prazo!',speak:'Don\'t miss the deadline',listen:true},
+  {sentence:['Nice','to','_____','you','!'],blank:'meet',wrong:['see','know','find'],pt:'Prazer em te conhecer!',speak:'Nice to meet you',listen:false},
 ];
 
 const PRON_R_WORDS=[
@@ -732,39 +592,39 @@ const PRON_R_WORDS=[
     {en:'ready',pt:'pronto',tip:'"RÉ-di" — R bem suave no começo, sem vibrar a garganta.'},
     {en:'road',pt:'estrada',tip:'"rôud" — R quase como um "r" americano, língua levemente curvada.'},
     {en:'really',pt:'realmente',tip:'"RÍ-li" — R quase inaudível comparado ao português.'},
-    {en:'right',pt:'certo/direita',tip:'"rait" — R rápido e suave antes do ditongo "ai".'},
-    {en:'run',pt:'correr',tip:'"rran" — R vibrante mas suave, língua curvada levemente.'},
+    {en:'right',pt:'certo / direita',tip:'"rait" — R rápido e suave antes do ditongo "ai".'},
+    {en:'run',pt:'correr',tip:'"rran" — R suave, língua curvada levemente.'},
     {en:'route',pt:'rota',tip:'"rût" — boca arredondada, R suave.'},
   ]},
   {level:'🟡 Nível 2 — R no meio (atenção!)',words:[
-    {en:'driver',pt:'piloto',tip:'Diga "DRÁIV-er" — o R do meio é quase imperceptível! Língua curvada.'},
-    {en:'very',pt:'muito',tip:'"VÉ-ri" — o R é bem suave. Pense "veri" não "veui".'},
+    {en:'driver',pt:'piloto',tip:'Diga "DRÁIV-er" — o R no meio quase some. Língua curvada, não vibre.'},
+    {en:'very',pt:'muito',tip:'"VÉ-ri" — R bem suave. Pense "veri" não "veui".'},
     {en:'turbo',pt:'turbo',tip:'"TÉR-bô" — tem um R no meio! Não deixa cair.'},
-    {en:'every',pt:'todo/cada',tip:'"É-vri" — R rápido entre o v e o i.'},
+    {en:'every',pt:'todo / cada',tip:'"É-vri" — R rápido entre o v e o i.'},
     {en:'record',pt:'recorde',tip:'"RÉ-cord" — R tanto no início quanto no meio!'},
     {en:'energy',pt:'energia',tip:'"É-ner-dji" — R no meio, suave e rápido.'},
+    {en:'carry',pt:'carregar',tip:'"KÉ-ri" — dois sons, o R é quase um "i" rápido.'},
     {en:'during',pt:'durante',tip:'"DIÚR-ing" — não esqueça o R depois do "iu".'},
-    {en:'carry',pt:'carregar',tip:'"KÉ-ri" — dois sons, o segundo R é quase um "i" rápido.'},
   ]},
   {level:'🔴 Nível 3 — R no final (mais difícil)',words:[
     {en:'driver',pt:'piloto',tip:'"DRÁIV-er" — o R final é quase um "er" com a língua curvada. Não "DRÁIV-a".'},
-    {en:'motor',pt:'motor',tip:'"MÔ-tor" — R final suave, língua curvada. Não corte a palavra.'},
-    {en:'faster',pt:'mais rápido',tip:'"FÁS-ter" — R final é sutil mas precisa aparecer.'},
+    {en:'motor',pt:'motor',tip:'"MÔ-tor" — R final suave, língua curvada. Não corte.'},
+    {en:'faster',pt:'mais rápido',tip:'"FÁS-ter" — R final sutil mas presente.'},
     {en:'better',pt:'melhor',tip:'"BÉ-ter" — não diga "BÉ-tchi", diga "BÉ-ter"!'},
     {en:'water',pt:'água',tip:'"UÓ-ter" — termine com o R suave, não corte.'},
-    {en:'corner',pt:'curva/esquina',tip:'"KÓR-ner" — tem R no meio E no final!'},
-    {en:'teacher',pt:'professor',tip:'"TÍ-cher" — R final bem sutil, mas presente.'},
+    {en:'corner',pt:'curva / esquina',tip:'"KÓR-ner" — R no meio E no final!'},
+    {en:'teacher',pt:'professor',tip:'"TÍ-cher" — R final bem sutil mas presente.'},
     {en:'remember',pt:'lembrar',tip:'"ri-MÊM-ber" — R no início E no fim. Desafio duplo!'},
   ]},
 ];
 
-const EUROPA_DATA = [
+const EUROPA_DATA=[
   {category:'✈️ Aeroporto e viagem',phrases:[
     {en:'Where is the check-in counter?',pt:'Onde fica o balcão de check-in?',pron:'Uêr iz de tchek-in káun-ter'},
     {en:'I have a connecting flight.',pt:'Tenho um voo de conexão.',pron:'Ai hev a co-nék-ting flait'},
     {en:'My baggage is lost.',pt:'Minha bagagem está perdida.',pron:'Mai bégidj iz lost'},
-    {en:'I need to declare this.',pt:'Preciso declarar isso.',pron:'Ai nîd tu di-klér dis'},
     {en:'Do I need a transit visa?',pt:'Preciso de visto de trânsito?',pron:'Du ai nîd a trén-sit vî-za'},
+    {en:'Which terminal is for international flights?',pt:'Qual terminal é para voos internacionais?',pron:'Uitsh tér-mi-nal iz for in-ter-né-cho-nal flaits'},
   ]},
   {category:'🏫 Universidade e estudos',phrases:[
     {en:'I\'d like to apply for admission.',pt:'Gostaria de me inscrever para admissão.',pron:'Aid laik tu a-plái for ad-mí-chon'},
@@ -784,8 +644,8 @@ const EUROPA_DATA = [
     {en:'I\'m applying for this position.',pt:'Estou me candidatando a esta vaga.',pron:'Aim a-pláing for dis po-zí-chon'},
     {en:'I have experience with trucks.',pt:'Tenho experiência com caminhões.',pron:'Ai hev ex-pî-ri-ens uith trâks'},
     {en:'What is the salary?',pt:'Qual é o salário?',pron:'Uot iz de sé-la-ri'},
-    {en:'Do you offer a work permit?',pt:'Vocês oferecem autorização de trabalho?',pron:'Du yu ó-fer a uérk pér-mit'},
     {en:'I am a hard worker.',pt:'Sou um trabalhador dedicado.',pron:'Ai em a hard uér-ker'},
+    {en:'Do you offer a work permit?',pt:'Vocês oferecem autorização de trabalho?',pron:'Du yu ó-fer a uérk pér-mit'},
   ]},
   {category:'🚌 Transporte público',phrases:[
     {en:'Which platform for the train to Amsterdam?',pt:'Qual plataforma para o trem até Amsterdam?',pron:'Uitsh pléit-form for de trein tu Ems-ter-dem'},
@@ -796,90 +656,107 @@ const EUROPA_DATA = [
   ]},
 ];
 
+const CHALLENGE_DAYS=[
+  {title:'Apresente-se em inglês 👋',desc:'Diga em voz alta: "My name is Arthur. I am from Brazil. I want to study in Europe." Grave ou repita 3x.',key:'c1'},
+  {title:'Aprenda 5 palavras de F1 🏎️',desc:'Abra o vocabulário, vá em Fórmula 1 e ouça 5 palavras novas. Tente usá-las numa frase.',key:'c2'},
+  {title:'Complete 2 exercícios ✍️',desc:'Vá na aba Exercícios e complete pelo menos 2 sem errar.',key:'c3'},
+  {title:'Treina o R 🗣️',desc:'Abra Pronúncia R e pratique 5 palavras do Nível 1. Ouça e repita em voz alta.',key:'c4'},
+  {title:'Frases para a Europa 🇪🇺',desc:'Leia 5 frases da aba Europa em voz alta. Imagine que você está no aeroporto.',key:'c5'},
+  {title:'Faça 3 quiz seguidos 🃏',desc:'Jogue 3 rodadas de quiz sem fechar o app. Tente melhorar seu acerto a cada rodada.',key:'c6'},
+  {title:'Frase do dia + pronúncia 🏁',desc:'Leia a frase do dia em voz alta 5 vezes, cada vez mais rápido. Você completou o desafio!',key:'c7'},
+];
+
 const BADGES_DEF=[
-  {id:'first_word',  emoji:'🌱',name:'Primeira Palavra', check:s=>Object.keys(s.mastered).length>=1},
-  {id:'ten_words',   emoji:'⭐',name:'10 Palavras',       check:s=>Object.keys(s.mastered).length>=10},
-  {id:'all_words',   emoji:'📚',name:'Vocab Completo',   check:s=>Object.keys(s.mastered).length>=60},
-  {id:'first_quiz',  emoji:'🃏',name:'Primeiro Quiz',    check:s=>s.quizCorrect>=1},
-  {id:'quiz_50',     emoji:'🎯',name:'50 Acertos',       check:s=>s.quizCorrect>=50},
-  {id:'quiz_100',    emoji:'🔥',name:'100 Acertos',      check:s=>s.quizCorrect>=100},
-  {id:'streak_3',    emoji:'📅',name:'3 Dias Seguidos',  check:s=>s.streak>=3},
-  {id:'streak_7',    emoji:'🏆',name:'1 Semana!',        check:s=>s.streak>=7},
-  {id:'streak_14',   emoji:'💫',name:'2 Semanas!',       check:s=>s.streak>=14},
-  {id:'streak_30',   emoji:'👑',name:'1 Mês!',           check:s=>s.streak>=30},
-  {id:'pron_10',     emoji:'🗣️',name:'Treino do R',     check:s=>Object.keys(s.pronPracticed||{}).length>=10},
-  {id:'pron_all',    emoji:'🎤',name:'Mestre do R',      check:s=>Object.keys(s.pronPracticed||{}).length>=23},
-  {id:'europa',      emoji:'🇪🇺',name:'Rumo à Europa',   check:s=>s.visitedEuropa||false},
-  {id:'exercises_5', emoji:'✍️',name:'Praticante',      check:s=>(s.exDone||0)>=5},
-  {id:'quiz_goal',   emoji:'💎',name:'Meta do Dia',      check:s=>(s.quizToday||0)>=3&&(s.exToday||0)>=1},
-  {id:'days_10',     emoji:'🌟',name:'10 Dias',          check:s=>Object.keys(s.weekDays||{}).length>=10},
-  {id:'days_30',     emoji:'🏁',name:'30 Dias — Campeão',check:s=>Object.keys(s.weekDays||{}).length>=30},
-  {id:'f1_pack',     emoji:'🏎️',name:'Fórmula 1',       check:s=>Object.keys(s.mastered).filter(k=>k.startsWith('f1_')).length>=10},
-  {id:'europe_pack', emoji:'🌍',name:'Europeu',          check:s=>Object.keys(s.mastered).filter(k=>k.startsWith('europe_')).length>=10},
-  {id:'enem_pack',   emoji:'📝',name:'ENEM Ready',       check:s=>Object.keys(s.mastered).filter(k=>k.startsWith('enem_')).length>=10},
+  {id:'first_word',  emoji:'🌱',name:'Primeira Palavra', desc:'Dominou 1 palavra',         check:s=>Object.keys(s.mastered).length>=1},
+  {id:'ten_words',   emoji:'⭐',name:'10 Palavras',       desc:'Dominou 10 palavras',       check:s=>Object.keys(s.mastered).length>=10},
+  {id:'all_words',   emoji:'📚',name:'Vocab Completo',   desc:'Dominou todas as palavras', check:s=>Object.keys(s.mastered).length>=60},
+  {id:'first_quiz',  emoji:'🃏',name:'Primeiro Quiz',    desc:'Completou 1 quiz',          check:s=>s.quizCorrect>=1},
+  {id:'quiz_50',     emoji:'🎯',name:'50 Acertos',       desc:'50 respostas certas',       check:s=>s.quizCorrect>=50},
+  {id:'quiz_100',    emoji:'🔥',name:'100 Acertos',      desc:'100 respostas certas!',     check:s=>s.quizCorrect>=100},
+  {id:'streak_3',    emoji:'📅',name:'3 Dias Seguidos',  desc:'3 dias consecutivos',       check:s=>s.streak>=3},
+  {id:'streak_7',    emoji:'🏆',name:'1 Semana!',        desc:'7 dias seguidos!',          check:s=>s.streak>=7},
+  {id:'streak_14',   emoji:'💫',name:'2 Semanas!',       desc:'14 dias seguidos!',         check:s=>s.streak>=14},
+  {id:'streak_30',   emoji:'👑',name:'1 Mês!',           desc:'30 dias — incrível!',       check:s=>s.streak>=30},
+  {id:'pron_10',     emoji:'🗣️',name:'Treino do R',     desc:'10 palavras praticadas',    check:s=>Object.keys(s.pronPracticed||{}).length>=10},
+  {id:'pron_all',    emoji:'🎤',name:'Mestre do R',      desc:'Todas as palavras R!',      check:s=>Object.keys(s.pronPracticed||{}).length>=23},
+  {id:'europa',      emoji:'🇪🇺',name:'Rumo à Europa',   desc:'Visitou a aba Europa',      check:s=>s.visitedEuropa||false},
+  {id:'exercises_5', emoji:'✍️',name:'Praticante',      desc:'5 exercícios feitos',       check:s=>(s.exDone||0)>=5},
+  {id:'quiz_goal',   emoji:'💎',name:'Meta do Dia',      desc:'Completou todas as metas',  check:s=>(s.quizToday||0)>=3&&(s.exToday||0)>=1},
+  {id:'challenge_7', emoji:'🏁',name:'Campeão!',         desc:'7 dias de desafio!',        check:s=>(s.challengeDone||[]).length>=7},
+  {id:'days_10',     emoji:'🌟',name:'10 Dias',          desc:'Acessou 10 dias',           check:s=>Object.keys(s.weekDays||{}).length>=10},
+  {id:'days_30',     emoji:'🏎️',name:'30 Dias',         desc:'30 dias — velocidade total!',check:s=>Object.keys(s.weekDays||{}).length>=30},
+  {id:'f1_pack',     emoji:'🏎️',name:'Piloto',           desc:'Dominou F1 completo',       check:s=>VOCAB_PACKS.find(p=>p.id==='f1').words.every(w=>s.mastered[w.en])},
+  {id:'enem_pack',   emoji:'📝',name:'ENEM Ready',       desc:'Dominou vocab ENEM',        check:s=>VOCAB_PACKS.find(p=>p.id==='enem').words.every(w=>s.mastered[w.en])},
 ];
 
 // ══ STATE ══════════════════════════════════════════════
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function load(k,d){try{const v=localStorage.getItem(k);return v!=null?JSON.parse(v):d;}catch(e){return d;}}
 
-const today=new Date();
-const todayStr=today.toISOString().split('T')[0];
+const todayDate=new Date();
+const todayStr=todayDate.toDateString();
 
-const state={
-  mastered:load('ar_mastered',{}),
-  quizCorrect:load('ar_quizCorrect',0),
-  streak:load('ar_streak',0),
-  lastDay:load('ar_lastDay',''),
-  weekDays:load('ar_weekDays',{}),
-  goalDays:load('ar_goalDays',{}),
-  quizToday:load('ar_quizToday_'+todayStr,0),
-  exToday:load('ar_exToday_'+todayStr,0),
-  pronPracticed:load('ar_pron',{}),
-  visitedEuropa:load('ar_visitedEuropa',false),
+let state={
+  mastered:     load('ah_mastered',{}),
+  quizCorrect:  load('ah_quizCorrect',0),
+  streak:       load('ah_streak',0),
+  lastVisit:    load('ah_lastVisit',''),
+  quizToday:    load('ah_quizToday',0),
+  quizTodayDate:load('ah_quizTodayDate',''),
+  exToday:      load('ah_exToday',0),
+  exTodayDate:  load('ah_exTodayDate',''),
+  exDone:       load('ah_exDone',0),
+  weekDays:     load('ah_weekDays',{}),
+  goalDays:     load('ah_goalDays',{}),
+  pronPracticed:load('ah_pron',{}),
+  challengeDone:load('ah_challengeDone',[]),
+  visitedEuropa:load('ah_visitedEuropa',false),
 };
 
-// Streak logic
-if(state.lastDay!==todayStr){
-  const yesterday=new Date(today);yesterday.setDate(today.getDate()-1);
-  const yStr=yesterday.toISOString().split('T')[0];
-  if(state.lastDay===yStr){state.streak++;}
-  else if(state.lastDay!==todayStr){state.streak=1;}
-  state.lastDay=todayStr;
-  state.weekDays[todayStr]=true;
-  save('ar_lastDay',state.lastDay);
-  save('ar_streak',state.streak);
-  save('ar_weekDays',state.weekDays);
-}
+// Streak
+const yesterday=new Date(Date.now()-86400000).toDateString();
+if(state.lastVisit===yesterday)state.streak++;
+else if(state.lastVisit!==todayStr&&state.lastVisit)state.streak=1;
+else if(!state.lastVisit)state.streak=1;
+state.lastVisit=todayStr;
+save('ah_lastVisit',state.lastVisit);save('ah_streak',state.streak);
+
+// Reset daily
+if(state.quizTodayDate!==todayStr){state.quizToday=0;state.quizTodayDate=todayStr;save('ah_quizToday',0);save('ah_quizTodayDate',todayStr);}
+if(state.exTodayDate!==todayStr){state.exToday=0;state.exTodayDate=todayStr;save('ah_exToday',0);save('ah_exTodayDate',todayStr);}
+state.weekDays[todayStr]=true;save('ah_weekDays',state.weekDays);
 
 // ══ INIT ══════════════════════════════════════════════
 function init(){
   document.getElementById('streakCount').textContent=state.streak;
-  const days=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-  document.getElementById('headerDate').textContent=days[today.getDay()]+', '+today.toLocaleDateString('pt-BR');
+  const days=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  const months=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  const now=new Date();
+  document.getElementById('headerDate').textContent=`${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]}`;
+  const h=now.getHours();
+  document.getElementById('welcomeMsg').textContent=`${h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}, Arthur! 👊`;
   renderDailyPhrase();
   updateStats();
   renderPackGrid();
-  renderQuiz();
+  startQuiz();
   renderExercises();
   renderPron();
   renderEuropa();
+  renderChallenge();
 }
 
-// ══ SECTIONS ══════════════════════════════════════════
+// ══ NAV ════════════════════════════════════════════════
 function showSection(id,btn){
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
   document.getElementById('section-'+id).classList.add('active');
   btn.classList.add('active');
-  if(id==='europa'&&!state.visitedEuropa){
-    state.visitedEuropa=true;save('ar_visitedEuropa',true);checkBadges();
-  }
+  if(id==='europa'&&!state.visitedEuropa){state.visitedEuropa=true;save('ah_visitedEuropa',true);checkBadges();}
 }
 
 // ══ DAILY PHRASE ══════════════════════════════════════
 function renderDailyPhrase(){
-  const idx=Math.floor((today-new Date(today.getFullYear(),0,0))/(1000*60*60*24))%DAILY_PHRASES.length;
+  const idx=Math.floor((todayDate-new Date(todayDate.getFullYear(),0,0))/(86400000))%DAILY_PHRASES.length;
   const p=DAILY_PHRASES[idx];
   document.getElementById('homePhrase').textContent=p.en;
   document.getElementById('homePhrasePt').textContent=p.pt;
@@ -894,242 +771,322 @@ function updateStats(){
   renderWeekTracker();renderDailyGoals();renderGoalDaysTracker();renderBadges();
 }
 
-// ══ WEEK TRACKER ══════════════════════════════════════
 function renderWeekTracker(){
-  const days=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-  const start=new Date(today);start.setDate(today.getDate()-today.getDay());
-  let html='';
-  for(let i=0;i<7;i++){
-    const d=new Date(start);d.setDate(start.getDate()+i);
-    const ds=d.toISOString().split('T')[0];
-    const done=!!state.weekDays[ds];const isToday=ds===todayStr;
-    html+=`<div class="week-day"><div class="week-day-name">${days[i]}</div><div class="week-day-dot ${done?'done':''} ${isToday?'today':''}"></div></div>`;
-  }
-  document.getElementById('weekTracker').innerHTML=html;
-}
-
-// ══ DAILY GOALS ═══════════════════════════════════════
-function renderDailyGoals(){
-  const qt=state.quizToday||0;const et=state.exToday||0;
-  const q3=qt>=3;const e1=et>=1;
-  const allDone=q3&&e1;
-  if(allDone){
-    state.goalDays[todayStr]=true;save('ar_goalDays',state.goalDays);
-    renderGoalDaysTracker();
-  }
-  document.getElementById('dailyGoalsContainer').innerHTML=`
-    <div class="goal-item ${q3?'done':''}">
-      <span class="goal-icon">🃏</span>
-      <div class="goal-text">3 Quiz completos
-        <div class="goal-bar-wrap"><div class="goal-bar" style="width:${Math.min(100,qt/3*100)}%"></div></div>
-      </div>
-      <span class="goal-check">${q3?'✅':'⬜'} ${qt}/3</span>
-    </div>
-    <div class="goal-item ${e1?'done':''}">
-      <span class="goal-icon">✍️</span>
-      <div class="goal-text">1 Exercício completado</div>
-      <span class="goal-check">${e1?'✅':'⬜'}</span>
-    </div>
-  `;
-}
-
-// ══ GOAL DAYS TRACKER ═════════════════════════════════
-function renderGoalDaysTracker(){
-  const days=Object.keys(state.goalDays).sort().slice(-30);
-  if(days.length===0){
-    document.getElementById('goalDaysTracker').innerHTML='<div style="font-size:0.8rem;color:var(--white-muted);">Nenhum dia completo ainda. Bora! 🏁</div>';
-    return;
-  }
-  document.getElementById('goalDaysTracker').innerHTML=days.map(d=>{
-    const dt=new Date(d+'T12:00:00');
-    return `<div class="goal-day-dot done" title="${dt.toLocaleDateString('pt-BR')}">${dt.getDate()}</div>`;
-  }).join('');
-}
-
-// ══ BADGES ════════════════════════════════════════════
-function renderBadges(){
-  const unlocked=load('ar_unlockedBadges',{});
-  document.getElementById('badgesGrid').innerHTML=BADGES_DEF.map(b=>`
-    <div class="badge-item ${unlocked[b.id]?'unlocked':''}" title="${b.name}">
-      <div class="badge-emoji">${b.emoji}</div>
-      <div class="badge-name">${b.name}</div>
+  const dayNames=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  const today=new Date();const days=[];
+  for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);days.push({str:d.toDateString(),name:dayNames[d.getDay()],isToday:d.toDateString()===todayStr});}
+  document.getElementById('weekTracker').innerHTML=days.map(d=>`
+    <div class="week-day">
+      <div class="week-day-name">${d.name}</div>
+      <div class="week-day-dot ${state.weekDays[d.str]?'done':''} ${d.isToday?'today':''}"></div>
     </div>`).join('');
 }
+
+function renderDailyGoals(){
+  const qt=state.quizToday||0;const et=state.exToday||0;
+  const q3=qt>=3;const e1=et>=1;const allDone=q3&&e1;
+  if(allDone&&!state.goalDays[todayStr]){state.goalDays[todayStr]=true;save('ah_goalDays',state.goalDays);renderGoalDaysTracker();showToast('🏆 Todas as metas do dia! 🏁');}
+  document.getElementById('dailyGoalsContainer').innerHTML=`
+    <div style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+        <div style="font-size:0.78rem;font-weight:800;color:var(--red);font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px;">🃏 Quiz</div>
+        <div style="font-size:0.75rem;font-weight:800;color:var(--white-muted);">${q3?'✅':qt+'/3'}</div>
+      </div>
+      <div style="background:var(--border);border-radius:3px;height:7px;overflow:hidden;">
+        <div style="width:${Math.min(100,qt/3*100)}%;height:100%;background:linear-gradient(90deg,var(--red),var(--yellow));border-radius:3px;transition:width 0.5s;"></div>
+      </div>
+    </div>
+    <div style="margin-bottom:4px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+        <div style="font-size:0.78rem;font-weight:800;color:#8a60e0;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px;">✍️ Exercício</div>
+        <div style="font-size:0.75rem;font-weight:800;color:var(--white-muted);">${e1?'✅':'0/1'}</div>
+      </div>
+      <div style="background:var(--border);border-radius:3px;height:7px;overflow:hidden;">
+        <div style="width:${e1?100:0}%;height:100%;background:#8a60e0;border-radius:3px;transition:width 0.5s;"></div>
+      </div>
+    </div>
+    ${allDone?'<div style="text-align:center;margin-top:8px;font-size:0.8rem;font-weight:800;color:var(--green);font-family:\'Barlow Condensed\',sans-serif;text-transform:uppercase;letter-spacing:1px;">🎉 Metas de hoje completas!</div>':''}`;
+}
+
+function renderGoalDaysTracker(){
+  const days=Object.keys(state.goalDays).sort().slice(-30);
+  if(!days.length){document.getElementById('goalDaysTracker').innerHTML='<div style="font-size:0.8rem;color:var(--white-muted);">Nenhum dia completo ainda. Bora! 🏁</div>';return;}
+  document.getElementById('goalDaysTracker').innerHTML=days.map(d=>{const dt=new Date(d);return`<div class="goal-day-dot done" title="${dt.toLocaleDateString('pt-BR')}">${dt.getDate()}</div>`;}).join('');
+}
+
+function renderBadges(){
+  const unlocked=load('ah_unlockedBadges',{});
+  document.getElementById('badgesGrid').innerHTML=BADGES_DEF.map(b=>`
+    <div class="badge-card ${unlocked[b.id]?'unlocked':''}" title="${b.desc}">
+      <div class="badge-emoji">${b.emoji}</div>
+      <div class="badge-name">${b.name}</div>
+      <div class="badge-desc">${b.desc}</div>
+    </div>`).join('');
+}
+
 function checkBadges(){
-  const prev=load('ar_unlockedBadges',{});
+  const prev=load('ah_unlockedBadges',{});
   BADGES_DEF.forEach(b=>{
-    if(!prev[b.id]&&b.check(state)){
-      prev[b.id]=true;save('ar_unlockedBadges',prev);
-      showToast('🏅 Conquista: '+b.name+' '+b.emoji);
-    }
+    if(!prev[b.id]&&b.check(state)){prev[b.id]=true;save('ah_unlockedBadges',prev);showToast('🏅 Conquista: '+b.name+' '+b.emoji);}
   });
   renderBadges();
 }
 
 // ══ VOCAB ══════════════════════════════════════════════
-let currentPack=null;
 function renderPackGrid(){
+  const extras=`
+    <div class="pack-btn" onclick="showSpecialPack('pronouns',this)">
+      <div class="pack-emoji">🧩</div><div class="pack-name">Pronomes</div>
+      <div class="pack-count">${PRONOUNS_DATA.length} pronomes</div>
+    </div>
+    <div class="pack-btn" onclick="showSpecialPack('verbs',this)">
+      <div class="pack-emoji">🔤</div><div class="pack-name">Verbos</div>
+      <div class="pack-count">${BASIC_VERBS.length} verbos</div>
+    </div>`;
   document.getElementById('packGrid').innerHTML=VOCAB_PACKS.map(p=>{
-    const mastCount=p.words.filter(w=>state.mastered[p.id+'_'+w.en]).length;
-    return `<div class="pack-btn ${currentPack===p.id?'active':''}" onclick="selectPack('${p.id}')">
-      ${mastCount===p.words.length?'<div class="pack-mastered">✅ '+mastCount+'/'+p.words.length+'</div>':''}
+    const mc=p.words.filter(w=>state.mastered[w.en]).length;
+    return`<div class="pack-btn" onclick="showPack('${p.id}',this)">
+      ${mc>0?`<div class="pack-mastered">⭐${mc}/${p.words.length}</div>`:''}
       <div class="pack-emoji">${p.emoji}</div>
       <div class="pack-name">${p.name}</div>
-      <div class="pack-count">${mastCount}/${p.words.length} palavras</div>
+      <div class="pack-count">${p.words.length} palavras</div>
     </div>`;
-  }).join('');
+  }).join('')+extras;
 }
-function selectPack(id){
-  currentPack=id;renderPackGrid();
+
+function showPack(id,btn){
+  document.querySelectorAll('.pack-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
   const pack=VOCAB_PACKS.find(p=>p.id===id);
-  document.getElementById('vocabListContainer').innerHTML=pack.words.map(w=>{
-    const key=id+'_'+w.en;const isMastered=!!state.mastered[key];
-    return `<div class="vocab-card ${isMastered?'mastered':''}" id="vc-${key}">
-      <div class="vocab-en">${w.en}</div>
-      <div class="vocab-mid">
-        <div class="vocab-pt">${w.pt}</div>
-        <div class="vocab-ex">${w.ex}</div>
-      </div>
-      <span class="vocab-pron">${w.pron}</span>
-      <button class="speak-btn" onclick="speakText('${w.en}',this)">🔊</button>
-      <button class="mastered-star ${isMastered?'on':''}" onclick="toggleMastered('${key}',this)">⭐</button>
+  document.getElementById('vocabListContainer').innerHTML=`
+    <div class="card">
+      <div class="card-title">${pack.emoji} ${pack.name} — 🔊 ouvir | ⭐ marcar como aprendida</div>
+      ${pack.words.map(w=>`
+        <div class="vocab-card ${state.mastered[w.en]?'mastered':''}" id="vc-${w.en.replace(/[\s']/g,'_')}">
+          <div class="vocab-en">${w.en}</div>
+          <div class="vocab-mid">
+            <div class="vocab-pt">${w.pt}</div>
+            <div class="vocab-ex">${w.ex}</div>
+            <div class="vocab-pron">${w.pron}</div>
+          </div>
+          <button class="speak-btn" onclick="speakText('${w.en.replace(/'/g,"\\'")}',this)">🔊</button>
+          <button class="mastered-star ${state.mastered[w.en]?'on':''}" onclick="toggleMastered('${w.en.replace(/[\s']/g,'_')}',this)">⭐</button>
+        </div>`).join('')}
     </div>`;
-  }).join('');
 }
-function toggleMastered(key,btn){
-  state.mastered[key]=!state.mastered[key];
-  if(!state.mastered[key])delete state.mastered[key];
-  save('ar_mastered',state.mastered);
-  const on=!!state.mastered[key];
-  btn.classList.toggle('on',on);
-  const card=document.getElementById('vc-'+key);
-  if(card)card.classList.toggle('mastered',on);
-  updateStats();checkBadges();
-  showToast(on?'⭐ Palavra salva!':'↩️ Removida das salvas');
+
+function showSpecialPack(type,btn){
+  document.querySelectorAll('.pack-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if(type==='pronouns'){
+    document.getElementById('vocabListContainer').innerHTML=`
+      <div class="card">
+        <div class="card-title">🧩 Pronomes Pessoais</div>
+        <p style="font-size:0.83rem;color:var(--white-soft);margin-bottom:14px;line-height:1.5;">As palavras que substituem nomes — <strong style="color:var(--red);">I, you, he...</strong> São a base de toda frase em inglês!</p>
+        <table class="pronoun-table">
+          <thead><tr><th>Inglês</th><th>Português</th><th>Exemplo</th><th></th></tr></thead>
+          <tbody>
+            ${PRONOUNS_DATA.map(p=>`
+              <tr>
+                <td><span class="pronoun-en">${p.en}</span> <span style="font-size:0.68rem;color:var(--white-muted);">(${p.pron})</span></td>
+                <td style="color:var(--white-soft);font-weight:600;">${p.pt}</td>
+                <td style="font-style:italic;color:var(--white-muted);font-size:0.78rem;">${p.ex}</td>
+                <td><button class="pronoun-speak" onclick="speakText('${p.ex}',this)">🔊</button></td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+        <div style="margin-top:16px;">
+          <div class="card-title">🔨 Como montar uma frase simples</div>
+          <p style="font-size:0.82rem;color:var(--white-soft);margin-bottom:14px;">Em inglês: <strong style="color:var(--red);">Sujeito → Verbo → Complemento</strong></p>
+          ${STRUCTURES_DATA.map(s=>`
+            <div class="structure-card">
+              <div class="structure-formula">
+                ${s.formula.map(f=>f.type==='plus'?`<span class="formula-plus">${f.text}</span>`:`<span class="formula-block formula-${f.type}">${f.text}</span>`).join('')}
+              </div>
+              <div class="structure-examples">
+                ${s.examples.map(e=>`
+                  <div class="struct-ex">
+                    <div class="struct-ex-en">${e.en}</div>
+                    <div class="struct-ex-pt">${e.pt}</div>
+                    <button class="speak-btn" onclick="speakText('${e.speak}',this)" style="flex-shrink:0;">🔊</button>
+                  </div>`).join('')}
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>`;
+  } else {
+    document.getElementById('vocabListContainer').innerHTML=`
+      <div class="card">
+        <div class="card-title">🔤 Verbos Essenciais</div>
+        <table style="width:100%;border-collapse:collapse;">
+          <thead><tr>
+            <th style="background:var(--red);color:white;padding:8px 10px;font-size:0.72rem;font-weight:800;text-align:left;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;border-radius:6px 0 0 0;">Verbo</th>
+            <th style="background:var(--red);color:white;padding:8px 10px;font-size:0.72rem;font-weight:800;text-align:left;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;">Significado</th>
+            <th style="background:var(--red);color:white;padding:8px 10px;border-radius:0 6px 0 0;"></th>
+          </tr></thead>
+          <tbody>
+            ${BASIC_VERBS.map(v=>`
+              <tr>
+                <td style="padding:8px 10px;font-weight:900;color:var(--red);border-bottom:1px solid var(--border);font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;font-size:0.95rem;">${v.en} <span style="font-size:0.65rem;color:var(--white-muted);font-weight:600;text-transform:lowercase;">(${v.pron})</span></td>
+                <td style="padding:8px 10px;color:var(--white-soft);font-size:0.83rem;border-bottom:1px solid var(--border);">${v.pt}</td>
+                <td style="padding:8px 10px;border-bottom:1px solid var(--border);">
+                  <button class="speak-btn" onclick="speakText('${v.en.split(' ')[0]}',this)">🔊</button>
+                </td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`;
+  }
+}
+
+function toggleMastered(enKey,btn){
+  const en=enKey.replace(/_/g,' ');
+  state.mastered[en]=!state.mastered[en];
+  if(!state.mastered[en])delete state.mastered[en];
+  save('ah_mastered',state.mastered);
+  btn.classList.toggle('on',!!state.mastered[en]);
+  const card=document.getElementById('vc-'+enKey);
+  if(card)card.classList.toggle('mastered',!!state.mastered[en]);
+  renderPackGrid();updateStats();checkBadges();
+  showToast(state.mastered[en]?'⭐ Palavra dominada! 🏁':'↩️ Removida das dominadas');
 }
 
 // ══ QUIZ ═══════════════════════════════════════════════
-let quizType='vocab';let quizPool=[];let quizIdx=0;let quizAnswered=false;let quizHistory=[];
+let quizPool=[],quizIndex=0,quizHistory=[],quizType='vocab';
+function getAllWords(){return VOCAB_PACKS.flatMap(p=>p.words);}
+function shuffle(a){return[...a].sort(()=>Math.random()-0.5);}
+
 function setQuizType(type,btn){
   quizType=type;
   document.querySelectorAll('.quiz-type-tab').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   startQuiz();
 }
+
 function buildQuizPool(){
-  let words=[];
-  VOCAB_PACKS.forEach(p=>p.words.forEach(w=>words.push({...w,packId:p.id})));
-  return words.sort(()=>Math.random()-0.5);
-}
-function startQuiz(){quizPool=buildQuizPool();quizIdx=0;quizHistory=[];renderQuizCard();updateQuizGoalBar();}
-function updateQuizGoalBar(){
-  const qt=state.quizToday||0;const pct=Math.min(100,qt/3*100);
-  document.getElementById('quizGoalBar').style.width=pct+'%';
-  document.getElementById('quizGoalCount').textContent=qt+' / 3';
-}
-function renderQuizCard(){
-  quizAnswered=false;
-  const allWords=buildQuizPool();
-  if(allWords.length<4){document.getElementById('quizContainer').innerHTML='<div class="card" style="text-align:center;color:var(--white-muted);">Adicione mais palavras para o quiz!</div>';return;}
-  const word=allWords[Math.floor(Math.random()*allWords.length)];
-  const distractors=allWords.filter(w=>w.en!==word.en).sort(()=>Math.random()-0.5).slice(0,3);
-  const options=[word,...distractors].sort(()=>Math.random()-0.5);
-  const dotsHTML=quizHistory.slice(-10).map(r=>`<div class="score-dot ${r?'correct':'wrong'}"></div>`).join('');
-  const mastKey=word.packId+'_'+word.en;const isMast=!!state.mastered[mastKey];
-  document.getElementById('masteredBanner').textContent=isMast?'⭐ Você já marcou esta palavra como dominada!':'';
-  document.getElementById('masteredBanner').classList.toggle('show',isMast);
-  document.getElementById('quizScoreBar').innerHTML=dotsHTML;
-  document.getElementById('quizContainer').innerHTML=`
-    <div class="quiz-card">
-      <div class="quiz-word-row">
-        <div class="quiz-question">${word.en}</div>
-        <button class="quiz-speak-btn" onclick="speakText('${word.en}',this)">🔊</button>
-      </div>
-      <div class="quiz-sub">O que significa?</div>
-      <div class="quiz-options">
-        ${options.map(o=>`<button class="quiz-opt" onclick="answerQuiz('${o.pt.replace(/'/g,"\\'")}','${word.pt.replace(/'/g,"\\'")}',this)">${o.pt}</button>`).join('')}
-      </div>
-      <div class="quiz-result" id="quizResult"></div>
-      <button class="quiz-next-btn" id="quizNextBtn" onclick="nextQuiz()">Próxima ➜</button>
-    </div>`;
-}
-function answerQuiz(selected,correct,btn){
-  if(quizAnswered)return;quizAnswered=true;
-  const ok=selected===correct;
-  document.querySelectorAll('.quiz-opt').forEach(b=>{b.onclick=null;if(b.textContent.trim()===correct)b.classList.add('correct');});
-  if(!ok)btn.classList.add('wrong');
-  if(ok){state.quizCorrect++;save('ar_quizCorrect',state.quizCorrect);}
-  quizHistory.push(ok);
-  const res=document.getElementById('quizResult');
-  res.textContent=ok?'✅ CORRETO! MUITO BOM!':'❌ ERROU — A resposta é: '+correct;
-  res.style.color=ok?'var(--green)':'var(--red)';res.classList.add('show');
-  document.getElementById('quizNextBtn').classList.add('show');
-  if(ok)speakText(correct.split(' ')[0],null);
-  updateStats();checkBadges();
-}
-function nextQuiz(){
-  const prev=state.quizToday||0;
-  state.quizToday=prev+1;
-  save('ar_quizToday_'+todayStr,state.quizToday);
-  updateQuizGoalBar();renderDailyGoals();checkBadges();
-  if(state.quizToday===3)showToast('🎯 Meta de quiz do dia batida! 🏁');
-  renderQuizCard();
+  const all=getAllWords();
+  const unmastered=all.filter(w=>!state.mastered[w.en]);
+  const base=unmastered.length>=6?unmastered:all;
+  if(quizType==='mixed'){
+    const pronounItems=PRONOUNS_DATA.map(p=>({en:p.en,pt:p.pt,isPronoun:true}));
+    return shuffle([...base,...pronounItems]).slice(0,10);
+  }
+  return shuffle(base).slice(0,10);
 }
 
-// ══ EXERCISES ══════════════════════════════════════════
-let exType='fill';let exIndex=0;let exAnswered=false;
-function setExType(type,btn){
-  exType=type;
-  document.querySelectorAll('.ex-type-tab').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  exIndex=0;renderCurrentExercise();
+function startQuiz(){
+  quizPool=buildQuizPool();quizIndex=0;quizHistory=[];
+  document.getElementById('quizScoreBar').innerHTML=quizPool.map(()=>'<div class="score-dot"></div>').join('');
+  const mc=Object.keys(state.mastered).length;
+  const banner=document.getElementById('masteredBanner');
+  if(mc>0&&quizType==='vocab'){banner.textContent=`⭐ Você já dominou ${mc} palavra${mc>1?'s':''}! O quiz foca nas que está aprendendo.`;banner.classList.add('show');}
+  else banner.classList.remove('show');
+  loadQuizQuestion();
 }
-function renderExercises(){exIndex=0;renderCurrentExercise();}
-function renderCurrentExercise(){
-  exAnswered=false;
-  const list=exType==='fill'?EXERCISES_FILL:EXERCISES_LISTEN;
-  const ex=list[exIndex%list.length];
-  const dotsHTML=list.map((_,i)=>`<div class="ex-dot ${i<exIndex%list.length?'done':i===exIndex%list.length?'current':''}"></div>`).join('');
-  if(exType==='fill'){
-    const sentenceHTML=ex.sentence.replace('___',`<span class="ex-blank" id="exBlank">___</span>`);
-    document.getElementById('exContainer').innerHTML=`
-      <div class="ex-card">
-        <div class="ex-progress">
-          <div class="ex-progress-label">✍️ Complete a frase</div>
-          <div class="ex-dots">${dotsHTML}</div>
-        </div>
-        <div style="font-size:0.75rem;color:var(--white-muted);text-align:center;margin-bottom:8px;">Tradução: <em>${ex.pt}</em></div>
-        <div class="ex-sentence">${sentenceHTML}</div>
-        <div class="ex-feedback" id="exFeedback"></div>
-        <div class="ex-options" id="exOptions">
-          ${ex.options.map(o=>`<button class="ex-opt" onclick="answerEx('${o.replace(/'/g,"\\'")}','${ex.blank.replace(/'/g,"\\'")}',this)">${o}</button>`).join('')}
-        </div>
-        <div style="text-align:center;margin-top:12px;">
-          <button class="speak-btn" onclick="speakText('${ex.speak}',this)" style="width:38px;height:38px;font-size:1.1rem;display:inline-flex;margin-right:10px;">🔊</button>
-          <button id="exNextBtn" onclick="nextExercise()" style="display:none;padding:11px 26px;background:var(--red);color:white;border:none;border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-size:0.95rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer;">Próximo ➜</button>
-        </div>
+
+function loadQuizQuestion(){
+  if(quizIndex>=quizPool.length){
+    const correct=quizHistory.filter(Boolean).length;
+    state.quizCorrect+=correct;
+    state.quizToday=(state.quizToday||0)+1;
+    save('ah_quizCorrect',state.quizCorrect);save('ah_quizToday',state.quizToday);
+    updateStats();renderDailyGoals();checkBadges();
+    if(state.quizToday===3)showToast('🎯 Meta de quiz batida! 🏁');
+    document.getElementById('quizCard').innerHTML=`
+      <div style="text-align:center;padding:20px 0;">
+        <div style="font-size:3.5rem;margin-bottom:12px;">${correct>=8?'🏆':correct>=5?'⭐':'💪'}</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:900;font-style:italic;color:var(--white);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">${correct}/10 acertos!</div>
+        <div style="font-size:0.86rem;color:var(--white-soft);line-height:1.5;">${correct>=8?'Incrível! Você está arrasando! 🏁':correct>=5?'Bom trabalho! Continue assim! 👊':'Não desiste! Prática vence corridas! 💪'}</div>
+        <div style="margin-top:10px;font-size:0.8rem;color:var(--red);font-weight:800;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;">Quiz ${state.quizToday}/3 de hoje ✓</div>
+        <button onclick="startQuiz()" style="margin-top:16px;padding:12px 28px;background:var(--red);color:white;border:none;border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer;">🔄 Novo Quiz</button>
       </div>`;
-  } else {
-    const sentenceHTML=ex.sentence.replace('___',`<span class="ex-blank" id="exBlank">___</span>`);
-    document.getElementById('exContainer').innerHTML=`
-      <div class="ex-listen-card">
-        <div class="ex-progress" style="margin-bottom:12px;">
-          <div class="ex-progress-label">🎧 Ouça e complete</div>
-          <div class="ex-dots">${dotsHTML}</div>
-        </div>
-        <button class="ex-listen-btn" onclick="speakText('${ex.speak}',this)">🔊 Ouvir a frase</button>
-        <div class="ex-listen-hint">Ouça bem e escolha a palavra que falta 👇</div>
-        <div class="ex-sentence">${sentenceHTML}</div>
-        <div class="ex-feedback" id="exFeedback"></div>
-        <div class="ex-options" id="exOptions">
-          ${ex.options.map(o=>`<button class="ex-opt" onclick="answerEx('${o.replace(/'/g,"\\'")}','${ex.blank.replace(/'/g,"\\'")}',this)">${o}</button>`).join('')}
-        </div>
-        <div style="text-align:center;margin-top:12px;">
-          <button id="exNextBtn" onclick="nextExercise()" style="display:none;padding:11px 26px;background:var(--red);color:white;border:none;border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-size:0.95rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer;">Próximo ➜</button>
-        </div>
-      </div>`;
+    return;
   }
+  const q=quizPool[quizIndex];
+  const allPts=q.isPronoun?PRONOUNS_DATA.map(p=>p.pt).filter(p=>p!==q.pt):getAllWords().map(w=>w.pt).filter(p=>p!==q.pt);
+  const options=shuffle([q.pt,...shuffle(allPts).slice(0,3)]);
+  document.getElementById('quizScoreBar').querySelectorAll('.score-dot')[quizIndex]?.classList.add('current');
+  document.getElementById('quizCard').innerHTML=`
+    <div class="quiz-word-row">
+      <div class="quiz-question">${q.en}</div>
+      <button class="quiz-speak-btn" onclick="speakText('${q.en.replace(/'/g,"\\'")}',this)">🔊</button>
+    </div>
+    <div class="quiz-sub">${q.isPronoun?'Qual o significado?':'O que significa em português?'}</div>
+    <div class="quiz-options">
+      ${options.map(o=>`<button class="quiz-opt" onclick="answerQuiz(this,'${o.replace(/'/g,"\\'")}','${q.pt.replace(/'/g,"\\'")}')"> ${o}</button>`).join('')}
+    </div>
+    <div class="quiz-result" id="quizResult"></div>
+    <button class="quiz-next-btn" id="quizNextBtn" onclick="nextQuiz()">Próxima ➜</button>`;
 }
+
+function answerQuiz(btn,selected,correct){
+  const ok=selected===correct;
+  document.querySelectorAll('.quiz-opt').forEach(b=>b.onclick=null);
+  btn.classList.add(ok?'correct':'wrong');
+  if(!ok)document.querySelectorAll('.quiz-opt').forEach(b=>{if(b.textContent.trim()===correct)b.classList.add('correct');});
+  quizHistory.push(ok);
+  const dots=document.querySelectorAll('.score-dot');
+  if(dots[quizIndex])dots[quizIndex].classList.add(ok?'correct':'wrong');
+  const res=document.getElementById('quizResult');
+  res.textContent=ok?'✅ CORRETO! MUITO BOM!':`❌ A resposta certa é: ${correct}`;
+  res.style.color=ok?'var(--green)':'var(--red)';res.classList.add('show');
+  quizIndex++;
+  if(ok)speakText(correct.split('/')[0].trim(),null);
+  document.getElementById('quizNextBtn').classList.add('show');
+}
+function nextQuiz(){loadQuizQuestion();}
+
+// ══ EXERCISES ══════════════════════════════════════════
+let exIndex=0,exPool=[],exAnswered=false;
+
+function renderExercises(){exPool=shuffle([...ALL_EXERCISES]).slice(0,10);exIndex=0;renderCurrentExercise();}
+
+function renderCurrentExercise(){
+  const container=document.getElementById('exContent');
+  if(exIndex>=exPool.length){
+    state.exDone=(state.exDone||0)+exPool.length;save('ah_exDone',state.exDone);checkBadges();
+    container.innerHTML=`
+      <div class="ex-card" style="text-align:center;padding:30px 20px;">
+        <div style="font-size:3rem;margin-bottom:12px;">🏁</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:900;font-style:italic;color:var(--white);text-transform:uppercase;margin-bottom:8px;">Rodada completa!</div>
+        <div style="font-size:0.85rem;color:var(--white-soft);margin-bottom:20px;">Você completou os 10 exercícios. Incrível! 🏎️</div>
+        <button onclick="renderExercises()" style="padding:12px 28px;background:var(--red);color:white;border:none;border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer;">🔄 Nova Rodada</button>
+      </div>`;
+    return;
+  }
+  const ex=exPool[exIndex];exAnswered=false;
+  const sentenceHTML=ex.sentence.map(w=>w==='_____'?`<span class="ex-blank" id="exBlank">_____</span>`:w==='.'?'.':w==='?'?'?':` ${w}`).join('');
+  const dotsHTML=exPool.map((_,i)=>`<div class="ex-dot ${i<exIndex?'done':i===exIndex?'current':''}"></div>`).join('');
+  const options=shuffle([ex.blank,...ex.wrong.slice(0,3)]);
+  const listenSection=ex.listen
+    ?`<div style="text-align:center;margin-bottom:16px;">
+        <button class="ex-listen-btn" id="listenBtn" onclick="speakText('${ex.speak.replace(/'/g,"\\'")}',this)">🔊 Ouvir a frase</button>
+        <div class="ex-listen-hint">Ouça e escolha a palavra que está faltando!</div>
+      </div>`
+    :`<div style="text-align:right;margin-bottom:10px;">
+        <button class="speak-btn" onclick="speakText('${ex.speak.replace(/'/g,"\\'")}',this)" style="width:34px;height:34px;font-size:1rem;">🔊</button>
+      </div>`;
+  container.innerHTML=`
+    <div class="ex-card">
+      <div class="card-title" style="color:var(--red);">✍️ Complete a frase</div>
+      <div class="ex-progress" style="margin-top:4px;">
+        <div class="ex-progress-label">${exIndex+1} de ${exPool.length}</div>
+        <div class="ex-dots">${dotsHTML}</div>
+      </div>
+      <div style="font-size:0.92rem;font-weight:600;color:var(--white-soft);text-align:center;margin-bottom:12px;">${ex.pt}</div>
+      ${listenSection}
+      <div class="ex-sentence">${sentenceHTML}</div>
+      <div class="ex-feedback" id="exFeedback"></div>
+      <div class="ex-options" id="exOptions">
+        ${options.map(o=>`<button class="ex-opt" onclick="answerEx('${o.replace(/'/g,"\\'")}','${ex.blank.replace(/'/g,"\\'")}',this)">${o}</button>`).join('')}
+      </div>
+      <div style="text-align:center;margin-top:12px;">
+        <button id="exNextBtn" onclick="nextExercise()" style="display:none;padding:11px 26px;background:var(--red);color:white;border:none;border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-size:0.95rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer;">Próximo ➜</button>
+      </div>
+    </div>`;
+  if(ex.listen)setTimeout(()=>speakText(ex.speak,document.getElementById('listenBtn')),600);
+}
+
 function answerEx(selected,correct,btn){
   if(exAnswered)return;exAnswered=true;
   const ok=selected===correct;
@@ -1138,21 +1095,16 @@ function answerEx(selected,correct,btn){
   document.querySelectorAll('.ex-opt').forEach(b=>{b.onclick=null;if(b.textContent.trim()===correct)b.classList.add('correct-opt');});
   if(!ok)btn.classList.add('wrong-opt');
   const fb=document.getElementById('exFeedback');
-  if(fb){fb.textContent=ok?'✅ CORRETO! MUITO BOM!':'❌ A resposta certa é: '+correct;fb.style.color=ok?'var(--green)':'var(--red)';fb.classList.add('show');}
-  const nb=document.getElementById('exNextBtn');
-  if(nb)nb.style.display='inline-block';
+  if(fb){fb.textContent=ok?'✅ CORRETO! MUITO BOM!':`❌ A resposta certa é: ${correct}`;fb.style.color=ok?'var(--green)':'var(--red)';fb.classList.add('show');}
   if(ok)speakText(correct,null);
-}
-function nextExercise(){
-  exIndex++;
-  if(exIndex===1){
-    state.exToday=(state.exToday||0)+1;
-    save('ar_exToday_'+todayStr,state.exToday);
-    renderDailyGoals();checkBadges();
-    if(state.exToday===1)showToast('✍️ Exercício do dia feito! 🏁');
+  if(ok){
+    if(exIndex===0){state.exToday=(state.exToday||0)+1;save('ah_exToday',state.exToday);renderDailyGoals();checkBadges();if(state.exToday===1)showToast('✍️ Exercício do dia feito! 🏁');}
+    setTimeout(()=>nextExercise(),900);
+  } else {
+    const nb=document.getElementById('exNextBtn');if(nb)nb.style.display='inline-block';
   }
-  renderCurrentExercise();
 }
+function nextExercise(){exIndex++;renderCurrentExercise();}
 
 // ══ PRONÚNCIA R ════════════════════════════════════════
 function renderPron(){
@@ -1167,10 +1119,10 @@ function renderPron(){
     ${group.words.map(w=>{
       const key=w.en.replace(/\s/g,'_');const done=!!state.pronPracticed[key];
       const highlighted=w.en.replace(/r/gi,m=>`<span class="pron-r-highlight">${m}</span>`);
-      return `<div class="pron-word-card ${done?'practiced':''}" id="pron-${key}">
+      return`<div class="pron-word-card ${done?'practiced':''}" id="pron-${key}">
         <div class="pron-word-top">
           <div class="pron-word-en">${highlighted}</div>
-          <div style="font-size:0.8rem;color:var(--white-soft);font-weight:600;">${w.pt}</div>
+          <div style="font-size:0.8rem;color:var(--white-soft);font-weight:500;">${w.pt}</div>
           <button class="speak-btn" onclick="speakText('${w.en}',this)">🔊</button>
         </div>
         <div class="pron-word-tip">💡 <strong>Como pronunciar:</strong> ${w.tip}</div>
@@ -1182,14 +1134,14 @@ function renderPron(){
       </div>`;
     }).join('')}`).join('');
 }
+
 function togglePronPracticed(key,btn){
   state.pronPracticed[key]=!state.pronPracticed[key];
   if(!state.pronPracticed[key])delete state.pronPracticed[key];
-  save('ar_pron',state.pronPracticed);
+  save('ah_pron',state.pronPracticed);
   const done=!!state.pronPracticed[key];
   btn.classList.toggle('done',done);btn.textContent=done?'✅ Praticada!':'☐ Marcar como praticada';
-  const card=document.getElementById('pron-'+key);
-  if(card)card.classList.toggle('practiced',done);
+  document.getElementById('pron-'+key)?.classList.toggle('practiced',done);
   renderPron();checkBadges();
   showToast(done?'💪 Boa! Continue praticando!':'↩️ Desmarcada');
 }
@@ -1211,17 +1163,43 @@ function renderEuropa(){
     </div>`).join('');
 }
 
+// ══ DESAFIO ════════════════════════════════════════════
+function renderChallenge(){
+  document.getElementById('challengeContent').innerHTML=CHALLENGE_DAYS.map((d,i)=>{
+    const done=state.challengeDone.includes(d.key);
+    const locked=!done&&i>0&&!state.challengeDone.includes(CHALLENGE_DAYS[i-1].key);
+    return`<div class="challenge-item ${done?'done':''} ${locked?'locked':''}">
+      <div class="challenge-num">${done?'✅':i+1}</div>
+      <div class="challenge-body">
+        <div class="challenge-title">${d.title}</div>
+        <div class="challenge-desc">${d.desc}</div>
+        ${!done&&!locked?`<button class="challenge-btn" onclick="completeChallenge('${d.key}',this)">✓ Marcar como feito</button>`:''}
+        ${done?`<button class="challenge-btn done-btn" disabled>✅ Concluído!</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function completeChallenge(key,btn){
+  if(!state.challengeDone.includes(key)){
+    state.challengeDone.push(key);
+    save('ah_challengeDone',state.challengeDone);
+    checkBadges();renderChallenge();
+    showToast('🏁 Desafio do dia concluído! 💪');
+  }
+}
+
 // ══ SPEECH ════════════════════════════════════════════
+let currentSpeakBtn=null;
 function speakText(text,btn){
-  if(!window.speechSynthesis)return;
+  if(!window.speechSynthesis){showToast('⚠️ Áudio não suportado');return;}
   window.speechSynthesis.cancel();
+  if(currentSpeakBtn)currentSpeakBtn.classList.remove('speaking');
   const u=new SpeechSynthesisUtterance(text);
   u.lang='en-US';u.rate=0.85;u.pitch=1;
-  if(btn){
-    btn.classList.add('speaking');
-    u.onend=()=>btn.classList.remove('speaking');
-    u.onerror=()=>btn.classList.remove('speaking');
-  }
+  currentSpeakBtn=btn;
+  if(btn)btn.classList.add('speaking');
+  u.onend=u.onerror=()=>{if(btn)btn.classList.remove('speaking');currentSpeakBtn=null;};
   window.speechSynthesis.speak(u);
 }
 
